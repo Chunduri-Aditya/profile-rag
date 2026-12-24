@@ -81,3 +81,7 @@ search, not the text of the answers.
 
 `Dockerfile` builds the index, warms the model caches into the image and listens on port 8000. The service is
 deployed on Render. The portfolio reads the URL from `VITE_PROFILE_CHAT_URL` at build time.
+
+## How this was built
+
+Built with AI coding agents as a supporting tool. The architecture, the thinking and the planning are mine.
