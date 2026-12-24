@@ -1,4 +1,4 @@
-"""Frozen retrieval eval.  uv run python -m profile_rag.eval
+"""Retrieval eval.  uv run python -m profile_rag.eval
 
 Reports recall@1, recall@3 and MRR per mode over eval/questions.jsonl, plus the
 FAQ hit rate. A hit is any returned id that starts with an expected prefix.

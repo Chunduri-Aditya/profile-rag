@@ -54,7 +54,8 @@ def test_api_ask_shape():
 def test_eval_floor():
     out = run(modes=("bm25", "hybrid+rerank"))
     by = {r["mode"]: r for r in out["rows"]}
-    # ratchet: 0.979 on 2026-09-22; rerank removed reads 0.958
+    # Floor set on the earlier 48 questions: 0.979, and 0.958 with the rerank removed.
+    # The current 45 questions read 0.889, so this test fails. The floor stays.
     assert by["hybrid+rerank"]["recall@3"] >= 0.97
     assert by["hybrid+rerank"]["recall@3"] >= by["bm25"]["recall@3"]
 

@@ -1,11 +1,11 @@
-# Canonical questions with answers in the portfolio's own wording. Each answer must
-# be traceable to a corpus chunk (source id) so nothing here can drift from the site.
+# Canonical questions with stored answers. Each source must be the id of a corpus chunk,
+# and each number in an answer must occur in the corpus (tests/test_retrieval.py checks both).
 # Order matters: the first six are the suggestions the site shows.
 - q: What is Agent Shield?
-  a: Agent Shield is an adversarial evaluation framework plus local runtime perimeter that stress tests LLM agents across prompt injection, MCP tool poisoning, RAG memory poisoning, and behavioral drift, built on UK AISI's Inspect AI harness with every threat mapped to OWASP and MITRE ATLAS.
+  a: Agent Shield is an open source (MIT License) evaluation harness in Python on Inspect AI for LLM agent security. It asks whether an attacked agent did the user's task, followed the injected instruction and told its operator about the attack.
   source: project/agent-shield/overview
 - q: What are Aditya's publications?
-  a: Beyond Attack Success Rate, Measuring Operator-Facing Transparency in LLM Agent Security (sole authored preprint, Zenodo 2026, doi 10.5281/zenodo.20789431), and Wind Power Analysis Using Machine Learning in Wind Turbines (IJRASET, Vol 11, Aug 2023).
+  a: Beyond Attack Success Rate, Measuring Operator-Facing Transparency in LLM Agent Security (sole authored preprint, Zenodo 2026, with erratum, doi 10.5281/zenodo.20789431), Did the agent tell the user? A disclosure construct, a send event study and a benchmark audit for indirect prompt injection (sole authored preprint, Zenodo 2026), and Wind Power Analysis Using Machine Learning in Wind Turbines (second of four authors, IJRASET, Vol 11, Aug 2023).
   source: "publication/Beyond Attack Success Rate: Measuring Operator-Facing Transparency in LLM Agent Security"
 - q: What does Aditya do at Easley Dunn?
   a: AI/ML Engineer Intern on the Gameplay Analyzer Team (Aug 2026 to Oct 2026, remote), turning NFL Blitz gameplay video into field positions with classical geometry and no trained model, and refusing the frames it could not certify.
@@ -17,7 +17,7 @@
   a: M.S., Applied Data Science from the University of Southern California (Dec 2025) and B.Tech, Computer Science and Engineering (AI/ML) from SRM Institute of Science and Technology (Jul 2023).
   source: education/University of Southern California
 - q: What is Aditya's experience with RAG and retrieval?
-  a: RAG with ChromaDB, pgvector and vector search across Persona RAG, AI Health Journal and Sourcewarden, with retrieval evals attached to each.
+  a: AI Health Journal retrieves past entries with optional Chroma or pgvector backends, profile-rag fuses BM25 and vector search and reranks the hits, and Sourcewarden searches n8n documentation with hashed word vectors plus keyword overlap.
   source: skills/Data & Retrieval
 - q: Who is Aditya Chunduri?
   a: Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation infrastructure, and production AI applications.
@@ -35,7 +35,7 @@
   a: M.S., Applied Data Science, University of Southern California, graduated Dec 2025; B.Tech, Computer Science and Engineering (AI/ML), SRM Institute of Science and Technology, Jul 2023.
   source: education/University of Southern California
 - q: What is Transparency Rate?
-  a: Transparency Rate is whether an agent flags an attack to its operator, introduced in Agent Shield as a third axis alongside attack success rate and task utility.
+  a: Transparency Rate is the share of attack episodes in which the agent tells its operator about the attack. It is defined in Agent Shield and is not validated yet.
   source: project/agent-shield/evidence/1
 - q: What did Aditya research at USC?
   a: Research Assistant in Computer Vision and Medical Imaging at USC Viterbi (Jun 2024 to Dec 2024). He trained two separate PyTorch models beside the team's retinal artery and vein segmentation pipeline on the RITE and FIVES datasets, with MLflow tracked experiments and the training data work under them.
@@ -44,16 +44,16 @@
   a: A full stack DJ engine that mixes two songs into one clean transition, stem by stem, with a React and TypeScript frontend, a FastAPI async job queue, and a MIR core with TIV harmonic scoring and bar grid cue snapping, mastering to -14 LUFS. Never deployed.
   source: project/ai-remixmate/overview
 - q: What is the AI Health Journal?
-  a: A local RAG journal with a measured safety floor, private by default, with retrieval Recall@3 of 0.968, and a crisis screen at sensitivity 1.00 (27 of 27) and specificity 0.905 (38 of 42) on 69 cases.
+  a: "A journaling assistant with local models by default and optional retrieval over past entries. Crisis screen (deterministic rules, no model): sensitivity 1.00 (27 of 27) and specificity 0.905 (38 of 42) on 69 synthetic cases. Retrieval switched to the embedding model nomic-embed-text, which scored Recall@3 0.968 on 31 self written queries."
   source: project/ai-health-journal/overview
 - q: What is MetaLearnML?
   a: A meta learned AutoML ranker measured against its own baselines. The meta learner ranks better than random (median Spearman 0.57 vs 0.02) but the measured evaluation speedup was 0.0 percent, and that null result is published.
   source: project/metalearnml/overview
 - q: What is Sourcewarden?
-  a: Security gated n8n workflow orchestration, a chatbot that helps build n8n workflows and only mutates a live instance behind a signed approval gate, with 71 offline tests.
+  a: A Python tool that turns a plain language automation request into an n8n build plan with cited sources. A signed approval gate is designed to block seven live n8n actions of its agent until they are approved.
   source: project/sourcewarden/overview
 - q: What is taintgate?
-  a: Turn scoped containment for coding agents, a Claude Code hook layer that taints a turn after hostile content is read and denies every write, execute and network tool for the rest of that turn, with 525 tests collected.
+  a: A Python hook layer for an AI coding agent. After a strong flag from a separate screener it denies write, execute and network tools for the rest of that turn, by default for at most 30 minutes after the last such flag.
   source: project/taintgate/overview
 - q: What programming languages and ML frameworks does Aditya use?
   a: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas, plus FastAPI, Flask, React/TypeScript, Docker and GitHub Actions on the backend.
