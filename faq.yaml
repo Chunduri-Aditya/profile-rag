@@ -1,12 +1,20 @@
 # Canonical questions with stored answers. Each source must be the id of a corpus chunk,
 # and each number in an answer must occur in the corpus (tests/test_retrieval.py checks both).
 # Order matters: the first six are the suggestions the site shows.
+# "also" lists other ways to ask the same question; they add no answer text and are never shown.
+# "source" is the first link shown. "more_sources" are the other chunks that state part of the
+# answer; every name and number in an answer must be in one of them (same test file).
 - q: What is Agent Shield?
   a: Agent Shield is an open source (MIT License) evaluation harness in Python on Inspect AI for LLM agent security. It asks whether an attacked agent did the user's task, followed the injected instruction and told its operator about the attack.
   source: project/agent-shield/overview
+  more_sources:
+    - project/agent-shield/tags
 - q: What are Aditya's publications?
   a: Beyond Attack Success Rate, Measuring Operator-Facing Transparency in LLM Agent Security (sole authored preprint, Zenodo 2026, with erratum, doi 10.5281/zenodo.20789431), Did the agent tell the user? A disclosure construct, a send event study and a benchmark audit for indirect prompt injection (sole authored preprint, Zenodo 2026), and Wind Power Analysis Using Machine Learning in Wind Turbines (second of four authors, IJRASET, Vol 11, Aug 2023).
   source: "publication/Beyond Attack Success Rate: Measuring Operator-Facing Transparency in LLM Agent Security"
+  more_sources:
+    - project/agent-shield/evidence/14
+    - publication/Wind Power Analysis Using Machine Learning in Wind Turbines
 - q: What does Aditya do at Easley Dunn?
   a: AI/ML Engineer Intern on the Gameplay Analyzer Team (Aug 2026 to Oct 2026, remote), turning NFL Blitz gameplay video into field positions with classical geometry and no trained model, and refusing the frames it could not certify.
   source: experience/Easley Dunn Productions, Inc./overview
@@ -16,24 +24,45 @@
 - q: Where did Aditya study?
   a: M.S., Applied Data Science from the University of Southern California (Dec 2025) and B.Tech, Computer Science and Engineering (AI/ML) from SRM Institute of Science and Technology (Jul 2023).
   source: education/University of Southern California
+  more_sources:
+    - education/SRM Institute of Science and Technology
 - q: What is Aditya's experience with RAG and retrieval?
+  also:
+    - What experience does Aditya have with RAG?
   a: AI Health Journal retrieves past entries with optional Chroma or pgvector backends, profile-rag fuses BM25 and vector search and reranks the hits, and Sourcewarden searches n8n documentation with hashed word vectors plus keyword overlap.
   source: skills/Data & Retrieval
+  more_sources:
+    - project/ai-health-journal/overview
+    - project/ai-health-journal/evidence/9
+    - project/profile-rag/overview
+    - project/sourcewarden/overview
 - q: Who is Aditya Chunduri?
+  also:
+    - Tell me about Aditya Chunduri
+    - Summarize Aditya's background
+    - What is Aditya good at?
+    - Why should I hire Aditya?
   a: Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation infrastructure, and production AI applications.
   source: profile/identity
 - q: Where is Aditya based?
   a: San Francisco, CA.
   source: profile/identity
 - q: Is Aditya open to work?
+  also:
+    - Is Aditya available?
   a: Yes, open to work. Email chunduriaditya2@gmail.com.
   source: profile/identity
 - q: How can I contact Aditya?
+  also:
+    - How can I reach Aditya?
+    - What is Aditya's email?
   a: Email chunduriaditya2@gmail.com, GitHub github.com/Chunduri-Aditya, LinkedIn linkedin.com/in/chunduriaditya.
   source: profile/identity
 - q: What degree does Aditya have?
   a: M.S., Applied Data Science, University of Southern California, graduated Dec 2025; B.Tech, Computer Science and Engineering (AI/ML), SRM Institute of Science and Technology, Jul 2023.
   source: education/University of Southern California
+  more_sources:
+    - education/SRM Institute of Science and Technology
 - q: What is Transparency Rate?
   a: Transparency Rate is the share of attack episodes in which the agent tells its operator about the attack. It is defined in Agent Shield and is not validated yet.
   source: project/agent-shield/evidence/1
@@ -46,18 +75,57 @@
 - q: What is the AI Health Journal?
   a: "A journaling assistant with local models by default and optional retrieval over past entries. Crisis screen (deterministic rules, no model): sensitivity 1.00 (27 of 27) and specificity 0.905 (38 of 42) on 69 synthetic cases. Retrieval switched to the embedding model nomic-embed-text, which scored Recall@3 0.968 on 31 self written queries."
   source: project/ai-health-journal/overview
+  more_sources:
+    - project/ai-health-journal/evidence/1
+    - project/ai-health-journal/evidence/4
+    - project/ai-health-journal/evidence/12
 - q: What is MetaLearnML?
   a: A meta learned AutoML ranker measured against its own baselines. The meta learner ranks better than random (median Spearman 0.57 vs 0.02) but the measured evaluation speedup was 0.0 percent, and that null result is published.
   source: project/metalearnml/overview
+  more_sources:
+    - project/metalearnml/evidence/3
+    - project/metalearnml/evidence/4
 - q: What is Sourcewarden?
   a: A Python tool that turns a plain language automation request into an n8n build plan with cited sources. A signed approval gate is designed to block seven live n8n actions of its agent until they are approved.
   source: project/sourcewarden/overview
+  more_sources:
+    - project/sourcewarden/tags
 - q: What is taintgate?
   a: A Python hook layer for an AI coding agent. After a strong flag from a separate screener it denies write, execute and network tools for the rest of that turn, by default for at most 30 minutes after the last such flag.
   source: project/taintgate/overview
+  more_sources:
+    - project/taintgate/tags
 - q: What programming languages and ML frameworks does Aditya use?
+  also:
+    - Does Aditya know Python?
+    - What programming languages does Aditya know?
   a: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas, plus FastAPI, Flask, React/TypeScript, Docker and GitHub Actions on the backend.
   source: skills/ML & Modeling
+  more_sources:
+    - skills/Backend & ML Systems
 - q: What computer vision work has Aditya done?
   a: Field registration and homography for a gameplay analyzer at Easley Dunn, retinal artery and vein segmentation models at USC, YOLOv5 and OpenCV evaluation at SSN, and an on device attention drift detector with MediaPipe.
   source: skills/Computer Vision & Audio
+  more_sources:
+    - experience/Easley Dunn Productions, Inc./overview
+    - experience/USC — Viterbi School of Engineering/overview
+    - experience/SSN College of Engineering/overview
+    - project/attention-drift-detector/overview
+- q: Where has Aditya worked before?
+  also:
+    - Summarize Aditya's work experience
+  a: Five places, newest first. AI/ML Engineer Intern at Easley Dunn Productions (Aug 2026 to Oct 2026), Research Assistant at USC Viterbi School of Engineering (Jun 2024 to Dec 2024), Data Analyst Intern at Yashoda Hospitals (Nov 2022 to May 2023), Automation Engineering Intern at RB Associates (Aug 2021 to Sep 2022), and Research Intern at SSN College of Engineering (May 2021 to Jun 2021).
+  source: experience/Easley Dunn Productions, Inc./overview
+  more_sources:
+    - experience/USC — Viterbi School of Engineering/overview
+    - experience/Yashoda Hospitals/overview
+    - experience/RB Associates/overview
+    - experience/SSN College of Engineering/overview
+- q: Does Aditya know PyTorch?
+  a: Yes. PyTorch is listed in his ML & Modeling skills, beside Python, TensorFlow, Keras, Scikit-learn, NumPy and Pandas, and he trained two separate PyTorch models at USC.
+  source: skills/ML & Modeling
+  more_sources:
+    - experience/USC — Viterbi School of Engineering/overview
+- q: Which vector databases does Aditya know?
+  a: ChromaDB and pgvector. Both are listed in his Data & Retrieval skills, beside vector search, SQL, PostgreSQL and SQLite.
+  source: skills/Data & Retrieval

@@ -1,0 +1,217 @@
+# Questions about his experience that name no skill, in three versions of the code over the same 453 passages:
+# 02dc028 (before the everyday questions work), 428be46 (before this repair) and bcc2ac2 (now).
+# Each line: the kind of answer, and the passage its first link leads to. The prepared answer whose first link is
+# "Easley Dunn Productions, Inc./overview" is the work history, "Where has Aditya worked before?".
+
+## the 20 wordings of final-check2-tests.txt
+# now: 20 of 20 get the work history, 0 get no answer
+recent experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+most recent experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+latest experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+current experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+job experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  quote project/company-agents/overview
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+previous work experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+past work experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+prior work experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+relevant work experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+professional work experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+full time experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+career experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+employment experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+corporate experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+company experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  quote project/company-agents/overview
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+role experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  quote project/company-agents/overview
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+practical experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+technical experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+experience in industry
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+experience in the industry
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+
+## more wordings with the same fault or close to it
+# now: 18 of 18 get the work history, 0 get no answer
+does he have experience in the industry
+  02dc028  prepared experience/Easley Dunn Productions, Inc./overview
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+did he have any experience in the industry
+  02dc028  prepared experience/Easley Dunn Productions, Inc./overview
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+any relevant experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+experience in previous roles
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+experience in previous jobs
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+experience in companies
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+part time experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+hands-on experience
+  02dc028  quote experience/RB Associates/overview
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+earlier experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+former experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+related experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+overall experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+commercial experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+industrial experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+other experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+additional experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+his recent experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  quote experience/USC — Viterbi School of Engineering/bullet/1
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+Aditya's recent experience
+  02dc028  no answer
+  428be46  no answer
+  bcc2ac2  prepared experience/Easley Dunn Productions, Inc./overview
+
+## no answer now: another word is in the question, and no job, degree, publication, project summary or label names it
+# now: 0 of 13 get the work history, 13 get no answer
+software engineering experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+business experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+office experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+academic experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+university experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+experience in startup
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  no answer
+paid experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  no answer
+good experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+enough experience
+  02dc028  quote experience/Easley Dunn Productions, Inc./bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+vocational experience
+  02dc028  quote experience/USC — Viterbi School of Engineering/bullet/2
+  428be46  no answer
+  bcc2ac2  no answer
+technical writing experience
+  02dc028  quote experience/RB Associates/bullet/2
+  428be46  no answer
+  bcc2ac2  no answer
+job search experience
+  02dc028  quote experience/RB Associates/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer
+healthcare experience
+  02dc028  quote experience/Yashoda Hospitals/bullet/1
+  428be46  no answer
+  bcc2ac2  no answer

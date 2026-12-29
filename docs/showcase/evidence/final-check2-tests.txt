@@ -1,0 +1,167 @@
+# Final check 2. The code is commit 5c0fbb7; only README and demo page wording changed after it.
+$ uv run pytest -q -rs --disable-warnings   # temp folders moved for this sandbox
+..........................F............................................. [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+
+    @pytest.mark.slow
+    def test_eval_floor():
+        out = run(modes=("bm25", "hybrid+rerank"))
+        by = {r["mode"]: r for r in out["rows"]}
+        # Floor set on the earlier 48 questions: 0.979, and 0.958 with the rerank removed.
+        # The current 45 questions read 0.933, so this test fails. The floor stays.
+>       assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E       assert 0.9333333333333333 >= 0.97
+
+tests/test_retrieval.py:59: AssertionError
+1 failed, 345 passed, 2 warnings in 103.39s (0:01:43)
+exit code: 1
+
+$ uv run ruff check .
+All checks passed!
+exit code: 0
+
+$ uv run python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.822  0.933  0.876
+faq hit rate on bank: 0.400
+unanswerable questions given an answer: 3 of 111 ['what is the best laptop to buy', 'does he have a twin brother', 'has he taught at a university']
+listed skills named by 'does he know X': 52 of 52, missed: []
+unlisted skills given an answer: 0 of 22 []
+answers that say the expected words: 21 of 25 (written by an agent after the code, not an independent score), missed: ['how much time does MetaLearnML save', 'what F1 score does racket-vision reach', 'which databases can ChatDB query', 'does the Attention Drift Detector save video']
+
+$ uv run python scripts/bench.py   # this laptop, not the free host
+start: 0.56 s (two search models and the index)
+prepared answers: 12, median 6 ms, slowest 10 ms
+searched answers: 18, median 198 ms, slowest 343 ms
+These times are for this computer, not the free host.
+
+# The quote check (script: header of 49-quote-check.txt)
+61 questions; {'faq': 18, 'extract': 43}
+search answers made only of sentences copied from their first source: 43 of 43
+of these, shown with a [...] where sentences were left out: 4
+longest search answer: 465 characters
+
+list answer 'projects': 17 lines copied from the site, other: []
+list answer 'best project': 17 lines copied from the site, other: ['The site does not rank them.']
+list answer 'skills': 6 lines copied from the site, other: []
+list answer 'which projects use PyTorch': 3 lines copied from the site, other: []
+
+# Names that only a project label has (53), and the 22 of eval/unlisted_skills.jsonl, in every way to ask.
+# "not named": there is an answer, but it does not hold the name.
+does he know X                             named 53 of 53, no answer 0, not named [] | unlisted answered []
+has he worked with X                       named 53 of 53, no answer 0, not named [] | unlisted answered []
+has he ever used X                         named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+did he ever use X                          named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+can he use X                               named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+does he work with X                        named 51 of 53, no answer 0, not named ['local-first', 'quantization'] | unlisted answered []
+does he know how to use X                  named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+is he good at X                            named 51 of 53, no answer 0, not named ['abstention', 'quantization'] | unlisted answered []
+does he have X experience                  named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+does he have any X experience              named 51 of 53, no answer 0, not named ['quantization', 'retrieval evals'] | unlisted answered []
+X experience                               named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+experience with X                          named 52 of 53, no answer 0, not named ['quantization'] | unlisted answered []
+what is his experience with X              named 51 of 53, no answer 0, not named ['quantization', 'retrieval evals'] | unlisted answered []
+how much experience does he have with X    named 53 of 53, no answer 0, not named [] | unlisted answered []
+
+# The 44 everyday questions of 47-everyday-questions.txt: same output. The wordings of 42-wordings-before-after.txt:
+62 wordings, different now: 0
+
+# FOUND: questions about his experience that name no skill. Where the first link leads, in three versions of the code
+# (same index). "Work experience" and "previous experience" now get the work history. Close wordings had a line from
+# one of his jobs before commit b546b51, and now get no answer or an unrelated project.
+work experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     prepared   experience/Easley Dunn Productions, Inc./overview
+previous experience
+  02dc028  quote      experience/USC — Viterbi School of Engineering/bullet/1
+  9d8580f  quote      experience/USC — Viterbi School of Engineering/bullet/1
+  HEAD     prepared   experience/Easley Dunn Productions, Inc./overview
+recent experience
+  02dc028  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  9d8580f  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  HEAD     no answer  -
+most recent experience
+  02dc028  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  9d8580f  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  HEAD     no answer  -
+latest experience
+  02dc028  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  9d8580f  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  HEAD     no answer  -
+current experience
+  02dc028  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  9d8580f  quote      experience/Easley Dunn Productions, Inc./bullet/1
+  HEAD     no answer  -
+job experience
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     quote      project/company-agents/overview
+previous work experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     no answer  -
+past work experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     no answer  -
+prior work experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     no answer  -
+relevant work experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     no answer  -
+professional work experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     no answer  -
+full time experience
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     no answer  -
+career experience
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     no answer  -
+employment experience
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     no answer  -
+corporate experience
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     no answer  -
+company experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     quote      project/company-agents/overview
+role experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     quote      project/company-agents/overview
+practical experience
+  02dc028  quote      experience/RB Associates/bullet/2
+  9d8580f  quote      experience/RB Associates/bullet/2
+  HEAD     no answer  -
+technical experience
+  02dc028  quote      experience/USC — Viterbi School of Engineering/bullet/1
+  9d8580f  quote      experience/USC — Viterbi School of Engineering/bullet/1
+  HEAD     no answer  -
+experience in industry
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     no answer  -
+experience in the industry
+  02dc028  quote      experience/RB Associates/bullet/1
+  9d8580f  quote      experience/RB Associates/bullet/1
+  HEAD     no answer  -

@@ -1,0 +1,30 @@
+# The new checks on the code before this round (commit 1b8d024): old search code and stored answers, new tests.
+# run in a temp copy; the lists of questions are cut at 200 characters
+$ python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.800  0.889  0.856
+faq hit rate on bank: 0.400
+unanswerable questions given an answer: 34 of 111 ['did Aditya work at Google', 'does Aditya know Rust', 'has Aditya managed a team', 'what salary does Aditya want', 'does Aditya speak French', "what 
+listed skills named by 'does he know X': 16 of 52, missed: ['HarmBench', 'Red Teaming', 'Benchmark Design', 'LangChain', 'Ollama', 'Hugging Face', 'RAG', 'Tool Use', 'Python', 'TensorFlow', 'Keras', '
+
+$ python -m pytest -q
+FAILED tests/test_cli.py::test_cli_says_which_prepared_question_it_answers - ...
+FAILED tests/test_retrieval.py::test_eval_floor - assert 0.8888888888888888 >...
+FAILED tests/test_retrieval.py::test_naming_him_does_not_turn_no_answer_into_his_bio[did Aditya work at Google]
+FAILED tests/test_retrieval.py::test_naming_him_does_not_turn_no_answer_into_his_bio[how old is Aditya]
+FAILED tests/test_retrieval.py::test_naming_him_does_not_turn_no_answer_into_his_bio[does Aditya know Java]
+FAILED tests/test_retrieval.py::test_naming_him_does_not_turn_no_answer_into_his_bio[what are Aditya's hobbies]
+FAILED tests/test_retrieval.py::test_naming_him_does_not_turn_no_answer_into_his_bio[has Aditya managed a team]
+FAILED tests/test_retrieval.py::test_broad_questions_about_him_still_get_an_answer[does he know Python-skills/ML & Modeling]
+FAILED tests/test_retrieval.py::test_broad_questions_about_him_still_get_an_answer[summarize Aditya's experience-experience/]
+FAILED tests/test_retrieval.py::test_broad_questions_about_him_still_get_an_answer[what experience does he have with RAG-skills/Data & Retrieval]
+FAILED tests/test_retrieval.py::test_unanswerable_questions_rarely_get_an_answer
+FAILED tests/test_retrieval.py::test_does_he_know_a_listed_skill - AssertionE...
+FAILED tests/test_retrieval.py::test_short_passage_is_quoted_whole - Assertio...
+FAILED tests/test_retrieval.py::test_transcript_privacy_question_is_answered
+FAILED tests/test_retrieval.py::test_faq_answer_says_which_question_it_answers
+FAILED tests/test_retrieval.py::test_dense_search_finds_the_true_nearest_passages
+16 failed, 38 passed, 2 warnings in 95.96s (0:01:35)

@@ -1,0 +1,46 @@
+# second check, 26 December 2026; uv cache folder moved to a temp folder, because this sandbox does not let uv write to its usual one
+$ FASTEMBED_CACHE_PATH="$HOME/.cache/fastembed" uv run pytest -q --disable-warnings
+...............F......................................                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+
+    @pytest.mark.slow
+    def test_eval_floor():
+        out = run(modes=("bm25", "hybrid+rerank"))
+        by = {r["mode"]: r for r in out["rows"]}
+        # Floor set on the earlier 48 questions: 0.979, and 0.958 with the rerank removed.
+        # The current 45 questions read 0.933, so this test fails. The floor stays.
+>       assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E       assert 0.9333333333333333 >= 0.97
+
+tests/test_retrieval.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_retrieval.py::test_eval_floor - assert 0.9333333333333333 >...
+1 failed, 53 passed, 2 warnings in 67.07s (0:01:07)
+exit code: 1
+
+$ uv run ruff check .
+All checks passed!
+
+$ uv run python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.822  0.933  0.876
+faq hit rate on bank: 0.400
+unanswerable questions given an answer: 3 of 111 ['what is the best laptop to buy', 'does he have a twin brother', 'has he taught at a university']
+listed skills named by 'does he know X': 47 of 52, missed: ['Tool Use', 'YOLO', 'Segmentation', 'C', 'C++']
+
+# Do answers change after a restart? Old search code (commit 1b8d024) and new code, each index built once,
+# then the 172 questions of the three files in eval/ asked in 8 fresh processes per version.
+old: answer text changed for 0 of 172 questions; list of sources changed for 1 ('does Aditya know Ansible')
+new: answer text changed for 0 of 172 questions; list of sources changed for 0
+# Questions for which the vector search missed a true top six passage, one fresh process each:
+old: 1, 2, 3, 2, 5, 1 of 172
+new: 0, 0, 0 of 172
+
+# Can the skills the answer still misses be closed? Tried in memory only, in a temp copy; the project's code is unchanged.
+# When nothing clears the floor, look for the named skill in every skills passage, not only in the six candidates.
+listed skills named: 50 of 52, missed: 'Tool Use', 'YOLO' (now: 47 of 52)
+unanswerable questions given an answer: 3 of 111, the same three

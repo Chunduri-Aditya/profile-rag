@@ -1,0 +1,13 @@
+$ uv run python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.822  0.933  0.876
+faq hit rate on bank: 0.400
+unanswerable questions given an answer: 3 of 111 ['what is the best laptop to buy', 'does he have a twin brother', 'has he taught at a university']
+listed skills named by 'does he know X': 47 of 52, missed: ['Tool Use', 'YOLO', 'Segmentation', 'C', 'C++']
+
+# held-out questions (eval/holdout.jsonl)
+$ score(holdout, "hybrid+rerank")
+{'mode': 'hybrid+rerank', 'n': 16, 'recall@1': 0.875, 'recall@3': 1.0, 'mrr': 0.9375}

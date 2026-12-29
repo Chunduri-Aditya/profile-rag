@@ -1,0 +1,21 @@
+$ uv run python answers.py
+# the live answer path on the questions named in the open list, and broad questions about him
+# mode: faq = prepared answer, extract = quote from a search, fallback = 'No answer on the site'
+faq      | does he have a PhD [Prepared answer to: What degree does Aditya have?] -> M.S., Applied Data Science, University of Southern California, graduated Dec 2025; B.Tech, Computer Science and Engineering (AI/ML), SRM Institute of Science and Technology, Jul 2023.
+faq      | did he study at Stanford [Prepared answer to: Where did Aditya study?] -> M.S., Applied Data Science from the University of Southern California (Dec 2025) and B.Tech, Computer Science and Engineering (AI/ML) from SRM Institute of Science and Technology (Jul 2023).
+faq      | what is his phone number [Prepared answer to: How can I contact Aditya?] -> [his public contact details; left out of this file]
+extract  | how does twin handle privacy of transcripts -> Constraint: Privacy. Raw interview transcripts must never be embedded; only a redacted copy may enter the index.
+extract  | which voice synthesis does AkashicTree use -> AkashicTree: Automated Content Generation Pipeline. One short brief in; a script, a storyboard and a vertical video prototype out. AkashicTree is a prototype media pipeline in Flask that turns a brief into a script, a storyboard and a 9:16 video. Edge TTS narration by default, ElevenLabs optional; local diffusers image generation (Playground v2.5), FLUX.1 through Replicate optional.
+fallback | how old is Aditya -> No answer on the site.
+fallback | did Aditya work at Google -> No answer on the site.
+fallback | does Aditya know Java -> No answer on the site.
+extract  | does he know SQL -> Data & Retrieval: SQL, ChromaDB, pgvector, Vector Search, PostgreSQL, SQLAlchemy, SQLite, Plotly
+faq      | does he know Python [Prepared answer to: What programming languages and ML frameworks does Aditya use?] -> Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas, plus FastAPI, Flask, React/TypeScript, Docker and GitHub Actions on the backend.
+fallback | does he know C++ -> No answer on the site.
+faq      | tell me about Aditya [Prepared answer to: Who is Aditya Chunduri?] -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation infrastructure, and production AI applications.
+faq      | what is Aditya's background [Prepared answer to: Who is Aditya Chunduri?] -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation infrastructure, and production AI applications.
+faq      | what are his publications [Prepared answer to: What are Aditya's publications?] -> Beyond Attack Success Rate, Measuring Operator-Facing Transparency in LLM Agent Security (sole authored preprint, Zenodo 2026, with erratum, doi 10.5281/zenodo.20789431), Did the agent tell the user? A disclosure construct, a send event study and a benchmark audit for indirect prompt injection (sole authored preprint, Zenodo 2026), and Wind Power Analysis Using Machine Learning in Wind Turbines (second of four authors, IJRASET, Vol 11, Aug 2023).
+faq      | what experience does he have with RAG [Prepared answer to: What is Aditya's experience with RAG and retrieval?] -> AI Health Journal retrieves past entries with optional Chroma or pgvector backends, profile-rag fuses BM25 and vector search and reranks the hits, and Sourcewarden searches n8n documentation with hashed word vectors plus keyword overlap.
+extract  | what is the best laptop to buy -> Tradeoff: Local Ollama on one laptop: cheap and repeatable, and not the target hardware
+extract  | does he have a twin brother -> twin: A Personal Agent Across Claude, Codex and Gemini, Behind Approval Cards. One chat on my Mac, three models behind it, and nothing leaves on my behalf until I click. twin is a personal agent you chat with. It answers right away or starts real work in the background, where Claude plans and drafts, Codex reviews every step with a typed verdict, and Gemini condenses long input.
+faq      | has he taught at a university [Prepared answer to: What degree does Aditya have?] -> M.S., Applied Data Science, University of Southern California, graduated Dec 2025; B.Tech, Computer Science and Engineering (AI/ML), SRM Institute of Science and Technology, Jul 2023.

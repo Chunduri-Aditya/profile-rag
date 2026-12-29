@@ -1,0 +1,20 @@
+# How fast is an answer? Three runs, one after the other, on this laptop, not the free host.
+# Laptop: Apple M3 Pro, with other heavy work running at the same time (load averages: 10.96 20.33 23.30, 12 cores).
+
+$ uv run python scripts/bench.py
+start: 0.62 s (two search models and the index)
+prepared answers: 12, median 7 ms, slowest 12 ms
+searched answers: 18, median 209 ms, slowest 363 ms
+These times are for this computer, not the free host.
+
+$ uv run python scripts/bench.py
+start: 0.63 s (two search models and the index)
+prepared answers: 12, median 7 ms, slowest 10 ms
+searched answers: 18, median 223 ms, slowest 398 ms
+These times are for this computer, not the free host.
+
+$ uv run python scripts/bench.py
+start: 0.61 s (two search models and the index)
+prepared answers: 12, median 6 ms, slowest 31 ms
+searched answers: 18, median 202 ms, slowest 348 ms
+These times are for this computer, not the free host.

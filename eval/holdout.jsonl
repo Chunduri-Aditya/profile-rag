@@ -1,0 +1,16 @@
+{"q": "what is racket-vision", "expect": ["project/racket-vision/overview"]}
+{"q": "how accurate is the tennis ball tracker", "expect": ["project/racket-vision/overview", "project/racket-vision/evidence/1", "project/racket-vision/evidence/3", "project/racket-vision/failure/0", "project/racket-vision/metrics"]}
+{"q": "which backbone does racket-vision use", "expect": ["project/racket-vision/overview", "project/racket-vision/evidence/0", "project/racket-vision/architecture"]}
+{"q": "why did racket-vision split the data by whole video", "expect": ["project/racket-vision/decision/1", "project/racket-vision/tradeoff/0", "project/racket-vision/constraint/0"]}
+{"q": "how does the ball tracker compare to a baseline detector", "expect": ["project/racket-vision/evidence/2", "project/racket-vision/decision/2"]}
+{"q": "what is SpectraGuard", "expect": ["project/spectraguard/overview"]}
+{"q": "what does SpectraGuard do when a signal is too noisy", "expect": ["project/spectraguard/overview", "project/spectraguard/evidence/3", "project/spectraguard/decision/1", "project/spectraguard/tradeoff/0"]}
+{"q": "how was the SpectraGuard noise floor measured", "expect": ["project/spectraguard/evidence/1", "project/spectraguard/evidence/2", "project/spectraguard/constraint/2", "project/spectraguard/decision/0", "project/spectraguard/metrics"]}
+{"q": "can other machines reach the SpectraGuard server", "expect": ["project/spectraguard/constraint/0", "project/spectraguard/tradeoff/2"]}
+{"q": "what is traderbot", "expect": ["project/traderbot/overview"]}
+{"q": "does traderbot trade with real money", "expect": ["project/traderbot/overview", "project/traderbot/constraint/0", "project/traderbot/evidence/1", "project/traderbot/evidence/5", "project/traderbot/tradeoff/2"]}
+{"q": "who approves an order in traderbot", "expect": ["project/traderbot/overview", "project/traderbot/constraint/2", "project/traderbot/decision/1", "project/traderbot/tradeoff/1", "project/traderbot/architecture"]}
+{"q": "how many tests does traderbot have", "expect": ["project/traderbot/evidence/4"]}
+{"q": "what is Freeze Gate", "expect": ["project/freeze-gate/overview"]}
+{"q": "which quantizations did Freeze Gate compare", "expect": ["project/freeze-gate/overview", "project/freeze-gate/evidence/0", "project/freeze-gate/evidence/1", "project/freeze-gate/architecture"]}
+{"q": "why is the Freeze Gate result only preliminary", "expect": ["project/freeze-gate/decision/0", "project/freeze-gate/failure/0", "project/freeze-gate/constraint/0", "project/freeze-gate/tradeoff/0"]}

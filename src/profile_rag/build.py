@@ -2,6 +2,8 @@
 
     uv run python -m profile_rag.build
 """
+import contextlib
+import io
 import json
 import shutil
 
@@ -42,13 +44,20 @@ def build() -> int:
 
     nodes = load_nodes()
     client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
-    collection = client.get_or_create_collection(config.COLLECTION)
+    # The HNSW graph is rebuilt at every start and differs each time. At the default search
+    # width it missed a true top passage now and then, so the same question could get another
+    # answer after a restart. A width above the chunk count makes the search exhaustive.
+    collection = client.get_or_create_collection(
+        config.COLLECTION, configuration={"hnsw": {"ef_search": max(1000, 2 * len(nodes))}},
+    )
     store = ChromaVectorStore(chroma_collection=collection)
     ctx = StorageContext.from_defaults(vector_store=store)
     VectorStoreIndex(nodes, storage_context=ctx, show_progress=False)
 
     bm25 = BM25Retriever.from_defaults(nodes=nodes, similarity_top_k=config.TOP_K)
-    bm25.persist(str(config.BM25_DIR))
+    # bm25s forces its progress bar on here, and TQDM_DISABLE does not reach it.
+    with contextlib.redirect_stderr(io.StringIO()):
+        bm25.persist(str(config.BM25_DIR))
     return len(nodes)
 
 

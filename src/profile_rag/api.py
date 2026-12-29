@@ -7,18 +7,23 @@ import hashlib
 import os
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from . import config
-from .retrieve import answer, suggestions, warm
+from .retrieve import answer, indexed_count, suggestions, warm
 
+PAGE = Path(__file__).with_name("static") / "index.html"
 RATE_PER_MINUTE = int(os.getenv("PROFILE_RAG_RATE_PER_MINUTE", "30"))
+# How many proxies of the host stand in front of the service. 0 means none is trusted.
+TRUSTED_PROXY_HOPS = int(os.getenv("PROFILE_RAG_TRUSTED_PROXY_HOPS", "0"))
 MAX_QUESTION = 500
 ALLOWED_ORIGINS = [
     "https://chunduri-aditya.github.io",
@@ -28,7 +33,25 @@ ALLOWED_ORIGINS = [
     *[o.strip() for o in os.getenv("PROFILE_RAG_EXTRA_ORIGINS", "").split(",") if o.strip()],
 ]
 
-limiter = Limiter(key_func=get_remote_address)
+
+def client_key(request: Request) -> str:
+    """Whose requests to count together.
+
+    Behind a proxy every visitor has the proxy's address, so they would share one limit. Each
+    proxy adds the address it saw to the end of X-Forwarded-For. Only the entries added by our
+    own proxies are true; a visitor can write anything before them.
+    """
+    if TRUSTED_PROXY_HOPS > 0:
+        header = ",".join(request.headers.getlist("x-forwarded-for"))
+        seen = [entry.strip() for entry in header.split(",") if entry.strip()]
+        if len(seen) >= TRUSTED_PROXY_HOPS:
+            return seen[-TRUSTED_PROXY_HOPS]
+    return get_remote_address(request)
+
+
+limiter = Limiter(key_func=client_key)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     # Load both ONNX models and the indexes before serving, so the host's
@@ -61,9 +84,16 @@ def _chunk_count() -> int:
         return sum(1 for line in f if line.strip())
 
 
+@app.get("/")
+def page():
+    return FileResponse(PAGE)
+
+
 @app.get("/health")
 def health():
-    return {"ok": True, "chunks": _chunk_count(), "corpus_sha256": _corpus_sha()}
+    chunks, indexed = _chunk_count(), indexed_count()
+    return {"ok": indexed == chunks, "chunks": chunks, "indexed": indexed,
+            "corpus_sha256": _corpus_sha()}
 
 
 @app.get("/suggestions")

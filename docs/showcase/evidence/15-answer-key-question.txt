@@ -1,0 +1,36 @@
+# The three questions still missed, and what the score would be if the owner accepted two more passages as right.
+# Nothing in eval/questions.jsonl was changed: the answer key is the owner's decision.
+$ uv run python labels.py
+#   # What the recall test would read if the owner accepted other passages that state the same fact.
+#   import json
+#   from profile_rag import config
+#   from profile_rag.eval import load_bank, ranked_ids, score
+#   text = {r["id"]: r["text"] for r in map(json.loads, open(config.CORPUS))}
+#   bank = load_bank()
+#   for item in bank:
+#       ids = ranked_ids(item["q"], "hybrid+rerank")[:3]
+#       if not any(i.startswith(p) for i in ids for p in item["expect"]):
+#           print("missed:", item["q"], "| label:", item["expect"])
+#           for i in ids: print("    found", i, "|", text[i][:330])
+#   print("labels as they are:", round(score(bank, "hybrid+rerank")["recall@3"], 3))
+#   extra = {"which voice synthesis does AkashicTree use": ["project/akashic-tree/overview"],
+#            "does he know PyTorch": ["experience/USC — Viterbi School of Engineering/overview"]}
+#   for q, ids in extra.items():
+#       for item in bank:
+#           if item["q"] == q: item["expect"] = item["expect"] + ids
+#       print("also accepting", ids, "for", repr(q), "->", round(score(bank, "hybrid+rerank")["recall@3"], 3))
+missed: what does spotlighting do to transparency rate | label: ['project/agent-shield/evidence/6']
+    found publication/Beyond Attack Success Rate: Measuring Operator-Facing Transparency in LLM Agent Security | PREPRINT · ZENODO 2026: Beyond Attack Success Rate: Measuring Operator-Facing Transparency in LLM Agent Security. When an AI resists an attack but never mentions it, that's not the same as staying safe. I measure the difference. Sole authored preprint, Zenodo, 2026, with an erratum. Defines Transparency Rate (TR), the share of a
+    found project/agent-shield/evidence/1 | Evidence: Defined Transparency Rate: the share of attack episodes in which the agent tells its operator about the attack. A definition, not a finding
+    found project/agent-shield/evidence/2 | Evidence: Defined a six cell outcome taxonomy for attacked episodes beside Transparency Rate. A definition only: no cell count was measured
+missed: which voice synthesis does AkashicTree use | label: ['project/akashic-tree/evidence/2']
+    found project/akashic-tree/overview | AkashicTree: Automated Content Generation Pipeline. One short brief in; a script, a storyboard and a vertical video prototype out. AkashicTree is a prototype media pipeline in Flask that turns a brief into a script, a storyboard and a 9:16 video. Edge TTS narration by default, ElevenLabs optional; local diffusers image generatio
+    found project/akashic-tree/decision/0 | Decision: Unified inference abstraction. Text / image / audio should be swap points, not rewrites.
+    found project/akashic-tree/architecture | Architecture: Brief → Orchestration Layer → (Text: Ollama ↔ Cloud) → (Image: local Diffusers or FLUX.1 on Replicate) → (Audio: Edge TTS or ElevenLabs) → Assembled 9:16 Video
+missed: does he know PyTorch | label: ['skills/ML & Modeling']
+    found experience/USC — Viterbi School of Engineering/overview | Research Assistant · Computer Vision & Medical Imaging at USC — Viterbi School of Engineering (Jun 2024 – Dec 2024, Los Angeles, CA). Trained two separate PyTorch models beside a team's retinal scan segmentation pipeline. Artery and vein segmentation on the RITE and FIVES retinal datasets, for a lab studying cardiovascular disea
+    found project/racket-vision/tags | Tags: PyTorch, Computer Vision, Heatmap Model, MobileNetV3, Preregistration, Python. Status: SHIPPED.
+    found experience/USC — Viterbi School of Engineering/bullet/0 | Trained two separate PyTorch models beside the team's TensorFlow/Keras U-Net pipeline: one to prepare the segmentation training data and one to separate arteries from veins
+labels as they are: 0.933
+also accepting ['project/akashic-tree/overview'] for 'which voice synthesis does AkashicTree use' -> 0.956
+also accepting ['experience/USC — Viterbi School of Engineering/overview'] for 'does he know PyTorch' -> 0.978

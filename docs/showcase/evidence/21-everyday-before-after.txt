@@ -1,0 +1,41 @@
+# the same everyday questions before and after this round; same index, answers cut at 110 characters
+# faq = prepared answer, extract = quote from the site, fallback = no answer, list = every project or skills list
+
+## before (code of commit 02dc028)
+extract    | ? -> I build across the stack it takes to get there, from adversarial evals and retrieval pipelines to FastAPI serv
+extract    | projects -> Architecture: Track A + B → Demucs Stems → Bar Grid Snap → TIV Harmonic Match → Stem Bass Ramp + FxNorm → -14 
+extract    | skills -> Data & Retrieval: SQL, ChromaDB, pgvector, Vector Search, PostgreSQL, SQLAlchemy, SQLite, Plotly
+extract    | education -> Education: B.Tech, Computer Science and Engineering (AI/ML) from SRM Institute of Science and Technology, Chen
+fallback   | who is he -> no answer
+fallback   | what is agentshield -> no answer
+fallback   | does he know C++ -> no answer
+extract    | does he know YOLO -> Mapped pretrained YOLO11 detections to field coordinates with a homography module. Inference only, nothing tra
+fallback   | has he used React -> no answer
+extract    | does he know AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secret ac
+extract    | has he used Tableau -> Used Python and pandas together with Power BI and Tableau
+extract    | has he used Power BI -> Used Python and pandas together with Power BI and Tableau
+extract    | has he used MLflow -> Fine tuned pretrained models in MLflow tracked experiments to pick the best model for each use case
+extract    | has he used machine learning -> PUBLICATION · IJRASET VOL 11, AUG 2023: Wind Power Analysis Using Machine Learning in Wind Turbines. Forecasti
+extract    | has he used OpenAI -> Evidence: Deterministic secret-detection policy blocks any self-improvement feedback containing a PEM key, nam
+faq        | does he know Python and SQL -> Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas, plus FastAPI, Flask, React/TypeScript, Docker
+
+## after (code of commit ad08c5b)
+fallback   | ? -> no answer
+list of 17 | projects -> Agent Shield / twin / AI RemixMate / AkashicTree / AI Health Journal / racket-vision / SpectraGuard / traderbo
+list of 6  | skills -> Evaluation & Adversarial Testing: Inspect AI, HarmBench, Red Teaming, Prompt Injection, Benchmark Design, Muta
+faq        | education -> M.S., Applied Data Science from the University of Southern California (Dec 2025) and B.Tech, Computer Science 
+faq        | who is he -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation infras
+faq        | what is agentshield -> Agent Shield is an open source (MIT License) evaluation harness in Python on Inspect AI for LLM agent security
+extract    | does he know C++ -> Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash
+extract    | does he know YOLO -> Computer Vision & Audio: OpenCV, MediaPipe, YOLO, Segmentation, Homography, librosa, Demucs, Diffusers
+extract    | has he used React -> Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash
+fallback   | does he know AWS -> no answer
+fallback   | has he used Tableau -> no answer
+fallback   | has he used Power BI -> no answer
+fallback   | has he used MLflow -> no answer
+fallback   | has he used machine learning -> no answer
+fallback   | has he used OpenAI -> no answer
+faq        | does he know Python and SQL -> Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas, plus FastAPI, Flask, React/TypeScript, Docker
+
+# Known cost of the new "does he know X" rule: Tableau, Power BI, MLflow, machine learning and OpenAI are named
+# in job, project or publication text but on no skills list and no tag, so this form of question no longer finds them.

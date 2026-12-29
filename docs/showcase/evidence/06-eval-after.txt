@@ -1,0 +1,11 @@
+$ uv run python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.800  0.889  0.856
+faq hit rate on bank: 0.400
+
+# held-out questions (eval/holdout.jsonl)
+$ score(holdout, "hybrid+rerank")
+{'mode': 'hybrid+rerank', 'n': 16, 'recall@1': 0.875, 'recall@3': 1.0, 'mrr': 0.9375}

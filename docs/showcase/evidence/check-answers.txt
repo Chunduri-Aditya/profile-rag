@@ -1,0 +1,24 @@
+# checker's own run on commit dc4dc5f: 15 extra questions through the live answer path
+# mode: faq = prepared answer, extract = search, fallback = "No answer on the site"
+
+# Things the site does not say
+fallback | what did he do at Google -> No answer on the site.
+fallback | does he know Rust -> No answer on the site.
+fallback | has he managed a team -> No answer on the site.
+fallback | what salary does he want -> No answer on the site.
+fallback | did he work at Microsoft -> No answer on the site.
+fallback | does he speak French -> No answer on the site.
+fallback | is he married -> No answer on the site.
+fallback | does he know Kubernetes -> No answer on the site.
+fallback | what is the weather in Paris -> No answer on the site.
+faq      | did he study at Stanford -> M.S., Applied Data Science from the University of Southern California (Dec 2025) and B.Tech, Computer Science and Engineering (AI/ML) from SRM Institute of Science and Technology (Jul 2023).
+faq      | does he have a PhD -> M.S., Applied Data Science, University of Southern California, graduated Dec 2025; B.Tech, Computer Science and Engineering (AI/ML), SRM Institute of Science and Technology, Jul 2023.
+faq      | what is his phone number -> [his other contact details; left out of this file]
+
+# Things the site does cover
+fallback | how does twin handle privacy of transcripts -> No answer on the site.
+extract  | which voice synthesis does AkashicTree use -> AkashicTree: Automated Content Generation Pipeline. One short brief in; a script, a storyboard and a vertical video prototype out. AkashicTree is a prototype media pipeline in Flask that turns a brief into a script, a storyboard and a 9:16 video.
+faq      | what computer vision work has he done -> Field registration and homography for a gameplay analyzer at Easley Dunn, retinal artery and vein segmentation models at USC, YOLOv5 and OpenCV evaluation at SSN, and an on device attention drift detector with MediaPipe.
+
+# source lines shown under a search answer (the text is always copied from the first one)
+42 search answers; 7 of them also list a page the text was not copied from

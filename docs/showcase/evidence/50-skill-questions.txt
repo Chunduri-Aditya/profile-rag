@@ -1,0 +1,47 @@
+# Ways to ask about one skill: the 52 skills the site lists, the 53 names that only a project
+# label (tag) has, and the 22 of eval/unlisted_skills.jsonl, which no skills list or label names.
+# Each question goes through profile_rag.retrieve.answer.
+# "named": the answer has the name of the skill in it. "answered": there was an answer. For the last
+# group it should be 0. These are direct lookups, so the counts do not rate the search.
+
+## before this repair (code of commit ce5ca3e)
+does he know X                listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+has he worked with X          listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+has he ever used X            listed: named 52 of 52   label only: answered 45 of 53   not listed: answered 0 of 22
+did he ever use X             listed: named 52 of 52   label only: answered 44 of 53   not listed: answered 0 of 22
+can he use X                  listed: named 52 of 52   label only: answered 45 of 53   not listed: answered 0 of 22
+does he work with X           listed: named 52 of 52   label only: answered 47 of 53   not listed: answered 0 of 22
+does he know how to use X     listed: named 52 of 52   label only: answered 27 of 53   not listed: answered 0 of 22
+is he good at X               listed: named 52 of 52   label only: answered 45 of 53   not listed: answered 0 of 22
+does he have X experience     listed: named 52 of 52   label only: answered 36 of 53   not listed: answered 0 of 22
+X experience                  listed: named 52 of 52   label only: answered 51 of 53   not listed: answered 0 of 22
+experience with X             listed: named 52 of 52   label only: answered 50 of 53   not listed: answered 0 of 22
+what is his experience with X listed: named 52 of 52   label only: answered 48 of 53   not listed: answered 0 of 22
+X                             listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 2 of 22 AWS, Go
+
+## now (code of commit 9b1e695)
+does he know X                listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+has he worked with X          listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+has he ever used X            listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+did he ever use X             listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+can he use X                  listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+does he work with X           listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+does he know how to use X     listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+is he good at X               listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+does he have X experience     listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+X experience                  listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+experience with X             listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+what is his experience with X listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 0 of 22
+X                             listed: named 52 of 52   label only: answered 53 of 53   not listed: answered 2 of 22 AWS, Go
+
+# The label names: abstention, agent architecture, agent safety, agent shield, alpaca paper api, approval gate, audio ml, automl, benchmarking, bm25, claude code, claude code hooks, codex, dpo, ed25519, edge tts, essentia, fail-closed, flux.1, gaze estimation, gemini, github actions ci, heatmap model, langgraph.js, leakage control, llama 3.1 8b, llamaindex, local inference, local-first, mcp security, memory, meta-learning, mitre atlas, mobilenetv3, mongodb, multi-agent, multimodal, mysql, n8n, node.js, onnx, owasp, preregistration, pymongo, quantization, regex, retrieval evals, runtime perimeter, security, signal processing, solvepnp, taint tracking, zero dependencies
+
+# Did any other answer change? Answers of commit ce5ca3e next to those of 9b1e695 (text and sources):
+questions: 45 questions, answers that differ: 0 []
+holdout: 16 questions, answers that differ: 0 []
+unanswerable: 111 questions, answers that differ: 0 []
+answers: 25 questions, answers that differ: 0 []
+unlisted_skills: 22 questions, answers that differ: 0 []
+faq.yaml phrasings: 34 questions, answers that differ: 0 []
+wordings of evidence 42: 62 questions, answers that differ: 0 []
+listed skills, 14 forms: 728 questions, answers that differ: 0 []

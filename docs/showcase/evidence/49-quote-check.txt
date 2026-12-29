@@ -1,0 +1,43 @@
+# Are search and list answers copied from the stored site text? The first part asks every question in
+# eval/questions.jsonl and eval/holdout.jsonl through the live answer path, the second asks four list questions.
+$ uv run python quote_check.py
+#   import json
+#   from collections import Counter
+#   
+#   from profile_rag.config import CORPUS
+#   from profile_rag.retrieve import _SENT, CUT, answer
+#   
+#   rows = [json.loads(x) for x in open(CORPUS)]
+#   stored = {r["id"]: r["text"] for r in rows}
+#   lines_on_site = {r["title"] for r in rows} | {r["text"] for r in rows}
+#   qs = [json.loads(x)["q"] for f in ("questions", "holdout") for x in open(f"eval/{f}.jsonl")]
+#   modes, quoted, cut, longest = Counter(), 0, 0, 0
+#   for q in qs:
+#       a = answer(q)
+#       kind = "list" if "items" in a else a["mode"]
+#       modes[kind] += 1
+#       if kind == "extract":
+#           src = stored[a["sources"][0]["id"]]
+#           parts = a["answer"].split(CUT)
+#           cut += len(parts) > 1
+#           quoted += all(s.strip() in src for p in parts for s in _SENT.split(p))
+#           longest = max(longest, len(a["answer"]))
+#   print(len(qs), "questions;", dict(modes))
+#   print("search answers made only of sentences copied from their first source:", quoted, "of",
+#         modes["extract"])
+#   print("of these, shown with a [...] where sentences were left out:", cut)
+#   print("longest search answer:", longest, "characters")
+#   print()
+#   for q in ("projects", "best project", "skills", "which projects use PyTorch"):
+#       lines = answer(q)["answer"].split("\n")
+#       other = [x for x in lines if x not in lines_on_site]
+#       print(f"list answer {q!r}: {len(lines) - len(other)} lines copied from the site, other: {other}")
+61 questions; {'faq': 18, 'extract': 43}
+search answers made only of sentences copied from their first source: 43 of 43
+of these, shown with a [...] where sentences were left out: 4
+longest search answer: 465 characters
+
+list answer 'projects': 17 lines copied from the site, other: []
+list answer 'best project': 17 lines copied from the site, other: ['The site does not rank them.']
+list answer 'skills': 6 lines copied from the site, other: []
+list answer 'which projects use PyTorch': 3 lines copied from the site, other: []

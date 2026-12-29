@@ -1,0 +1,18 @@
+$ uv run pytest -q --disable-warnings
+..............F..................                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+
+    @pytest.mark.slow
+    def test_eval_floor():
+        out = run(modes=("bm25", "hybrid+rerank"))
+        by = {r["mode"]: r for r in out["rows"]}
+        # ratchet: 0.979 on 2026-09-22; rerank removed reads 0.958
+>       assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E       assert 0.8888888888888888 >= 0.97
+
+tests/test_retrieval.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_retrieval.py::test_eval_floor - assert 0.8888888888888888 >...
+1 failed, 32 passed, 2 warnings in 86.84s (0:01:26)
+exit 1

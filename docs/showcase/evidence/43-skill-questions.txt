@@ -1,0 +1,34 @@
+# Ways to ask about one skill, for the 52 skills the site lists and the 22 of eval/unlisted_skills.jsonl,
+# which no skills list or project label names. Each question goes through profile_rag.retrieve.answer.
+# "named": the answer has the name of the skill in it. "answered": there was an answer; it should be 0.
+# These are direct lookups for the listed skills, so the counts do not rate the search.
+
+## before this repair (code of commit 9d8580f)
+does he know X                 listed: named 52 of 52   not listed: answered 0 of 22
+has he worked with X           listed: named 52 of 52   not listed: answered 0 of 22
+has he ever used X             listed: named 49 of 52   not listed: answered 1 of 22 AWS
+did he ever use X              listed: named 49 of 52   not listed: answered 1 of 22 AWS
+can he use X                   listed: named 49 of 52   not listed: answered 1 of 22 AWS
+does he work with X            listed: named 47 of 52   not listed: answered 1 of 22 AWS
+does he know how to use X      listed: named 36 of 52   not listed: answered 0 of 22
+is he good at X                listed: named 50 of 52   not listed: answered 1 of 22 AWS
+does he have X experience      listed: named 46 of 52   not listed: answered 1 of 22 Databricks
+X experience                   listed: named 48 of 52   not listed: answered 9 of 22 AWS, GCP, Go, Java, Ruby, Airflow, Redis, PHP, Databricks
+experience with X              listed: named 47 of 52   not listed: answered 8 of 22 AWS, GCP, Java, Ruby, Airflow, Redis, PHP, Databricks
+what is his experience with X  listed: named 48 of 52   not listed: answered 5 of 22 AWS, GCP, Java, Ruby, Airflow
+X                              listed: named 48 of 52   not listed: answered 2 of 22 AWS, Go
+
+## now (code of commit 4cb9f5c)
+does he know X                 listed: named 52 of 52   not listed: answered 0 of 22
+has he worked with X           listed: named 52 of 52   not listed: answered 0 of 22
+has he ever used X             listed: named 52 of 52   not listed: answered 0 of 22
+did he ever use X              listed: named 52 of 52   not listed: answered 0 of 22
+can he use X                   listed: named 52 of 52   not listed: answered 0 of 22
+does he work with X            listed: named 52 of 52   not listed: answered 0 of 22
+does he know how to use X      listed: named 52 of 52   not listed: answered 0 of 22
+is he good at X                listed: named 52 of 52   not listed: answered 0 of 22
+does he have X experience      listed: named 52 of 52   not listed: answered 0 of 22
+X experience                   listed: named 52 of 52   not listed: answered 0 of 22
+experience with X              listed: named 52 of 52   not listed: answered 0 of 22
+what is his experience with X  listed: named 52 of 52   not listed: answered 0 of 22
+X                              listed: named 52 of 52   not listed: answered 2 of 22 AWS, Go

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask about Aditya Chunduri's work</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --ink: #1f2423; --soft: #59625f; --line: #dcdfd9; --edge: #7b8581; --panel: #f1f1ec; --accent: #0b6e69; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141817; --ink: #e6e9e6; --soft: #a3ada9; --line: #303735; --edge: #7f8a86; --panel: #1c2220; --accent: #5cc9c0; --on-accent: #10201f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 3rem 1rem 4rem; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -.01em; }
+h2 { font-size: 1.0625rem; margin: 2.5rem 0 .75rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.soft { color: var(--soft); }
+label { display: block; font-weight: 600; margin: 2rem 0 .4rem; }
+form div { display: flex; flex-wrap: wrap; gap: .5rem; }
+input, button { font: inherit; border-radius: 8px; min-height: 2.75rem; }
+input { flex: 1 1 14rem; min-width: 0; padding: .5rem .8rem; color: var(--ink); background: var(--bg); border: 1px solid var(--edge); }
+button { cursor: pointer; padding: .5rem 1rem; }
+form button { font-weight: 600; color: var(--on-accent); background: var(--accent); border: 1px solid var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#result { margin-top: 1.5rem; padding: 1rem 1.1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+#result > :last-child { margin-bottom: 0; }
+.text { white-space: pre-wrap; }
+#result ul { margin: 0 0 1rem; padding: 0; list-style: none; }
+#result li { padding: .3rem 0; }
+#suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+#suggestions button { text-align: left; color: var(--accent); background: none; border: 1px solid var(--line); }
+#suggestions button:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ask about Aditya Chunduri's work</h1>
+<p class="soft">You get sentences copied from <a href="https://chunduri-aditya.github.io/Portfolio/">his portfolio site</a>, or an answer prepared ahead of time, each with a link. If nothing is close enough, it says it has no answer. The program writes no text of its own.</p>
+
+<form id="ask">
+<label for="question">Your question</label>
+<div>
+<input id="question" type="text" maxlength="500" autocomplete="off" required placeholder="where did he work">
+<button>Ask</button>
+</div>
+</form>
+
+<section id="result" aria-live="polite" aria-label="Answer" hidden></section>
+
+<section id="examples" hidden>
+<h2>Questions it can answer</h2>
+<div id="suggestions"></div>
+</section>
+</main>
+
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const result = byId("result");
+let asked = 0;
+
+// Every text from the service goes in through textContent, so it is shown and never run.
+function add(parent, tag, text, className) {
+  const el = parent.appendChild(document.createElement(tag));
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function addLink(parent, text, url) {
+  add(parent, "a", text).href = url;
+}
+
+function showMessage(text) {
+  result.replaceChildren();
+  result.hidden = false;
+  add(result, "p", text);
+}
+
+function showAnswer(out) {
+  if (out.mode === "fallback") {
+    showMessage("No answer on the site. Try one of the questions below.");
+    return;
+  }
+  result.replaceChildren();
+  result.hidden = false;
+  if (out.matched_question) add(result, "p", "Prepared answer to: " + out.matched_question, "soft");
+
+  if (out.items) {
+    // A list: the last lines of the answer are the items, one each.
+    const lines = out.answer.split("\n");
+    const first = lines.length - out.items.length;
+    if (first > 0) add(result, "p", lines.slice(0, first).join("\n"), "text");
+    const list = add(result, "ul");
+    out.items.forEach((item, i) => {
+      const line = lines[first + i];
+      const li = add(list, "li");
+      addLink(li, item.title, item.url);
+      if (line !== item.title) li.append(line.startsWith(item.title) ? line.slice(item.title.length) : " " + line);
+    });
+    return;
+  }
+
+  add(result, "p", out.answer, "text");
+  const prepared = out.mode === "faq";
+  const shown = new Set();
+  for (const s of out.sources) {
+    if (shown.has(s.title + s.url)) continue;
+    const label = prepared ? "Source: " : shown.size ? "See also: " : "Quoted from: ";
+    addLink(add(result, "p", label, "soft"), s.title, s.url);
+    shown.add(s.title + s.url);
+  }
+}
+
+async function ask(question) {
+  const mine = ++asked;
+  const show = (fn, arg) => { if (mine === asked) fn(arg); };  // a later question wins
+  showMessage("Looking...");
+  try {
+    const r = await fetch("/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    if (r.ok) show(showAnswer, await r.json());
+    else if (r.status === 429) show(showMessage, "Too many questions in one minute. Please wait a minute and ask again.");
+    else show(showMessage, "Something went wrong, so there is no answer to show. Please try again.");
+  } catch {
+    show(showMessage, "The service could not be reached. Please try again in a minute.");
+  }
+}
+
+byId("ask").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = byId("question").value.trim();
+  if (question) ask(question);
+});
+
+fetch("/suggestions").then((r) => r.json()).then(({ suggestions }) => {
+  for (const question of suggestions.slice(0, 6)) {
+    const button = add(byId("suggestions"), "button", question);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      byId("question").value = question;
+      ask(question);
+    });
+  }
+  byId("examples").hidden = false;
+}).catch(() => {});  // the box works without the examples
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+$ .venv/bin/python -m profile_rag.eval   (commit 3f86d0b, before any change)
+2026-12-26 16:34:39.857 python[73502:392963145] 2026-12-26 16:34:39.857667 [W:onnxruntime:Default, telemetry.cc:800 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.778  0.889  0.844
+faq hit rate on bank: 0.222
+
+# held-out questions (eval/holdout.jsonl), same commit
+$ score(holdout, "hybrid+rerank")
+{'mode': 'hybrid+rerank', 'n': 16, 'recall@1': 0.75, 'recall@3': 1.0, 'mrr': 0.875}

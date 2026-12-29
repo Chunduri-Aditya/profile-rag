@@ -1,0 +1,5 @@
+$ git status --porcelain -uall
+(no output: clean tree)
+$ git rev-parse HEAD
+3f86d0b1b49106e3859310e1f4e15c90d2e8c5ab
+branch at start: main

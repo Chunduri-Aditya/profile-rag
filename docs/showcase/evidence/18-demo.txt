@@ -1,0 +1,57 @@
+$ ./scripts/demo.sh   # uv cache folder moved to a temp folder for this sandbox
+indexed 453 chunks
+
+=== has he used PyTorch
+
+Prepared answer to: Does Aditya know PyTorch?
+
+Yes. PyTorch is listed in his ML & Modeling skills, beside Python, TensorFlow, Keras, Scikit-learn, NumPy and Pandas, and he trained two separate PyTorch models at USC.
+
+  source  [skills] ML & Modeling  https://chunduri-aditya.github.io/Portfolio/#skills
+
+  mode=faq
+
+=== where did he work
+
+Prepared answer to: Where has Aditya worked before?
+
+Five places, newest first. AI/ML Engineer Intern at Easley Dunn Productions (Aug 2026 to Oct 2026), Research Assistant at USC Viterbi School of Engineering (Jun 2024 to Dec 2024), Data Analyst Intern at Yashoda Hospitals (Nov 2022 to May 2023), Automation Engineering Intern at RB Associates (Aug 2021 to Sep 2022), and Research Intern at SSN College of Engineering (May 2021 to Jun 2021).
+
+  source  [experience] Easley Dunn Productions, Inc., AI/ML Engineer Intern · Gameplay Analyzer Team  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=faq
+
+=== does traderbot trade with real money
+
+Tradeoff: Paper endpoint only: the gate runs end to end with no money at risk, and it says nothing about markets
+
+  quoted from  [project] traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
+
+  mode=extract
+
+=== why did racket-vision split the data by whole video
+
+Decision: Split by whole video, not by frame. Neighbouring frames are near copies. A frame split would put one frame of a rally in training and the next in test, and the score would measure memory.
+
+  quoted from  [project] racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+
+  mode=extract
+
+=== did the meta-learner actually speed up AutoML
+
+MetaLearnML: Meta-Learned AutoML Ranking, Measured Against Its Baselines. I built an AutoML ranker, then the benchmark that proved it does not save time, and I kept that result. MetaLearnML is a tabular AutoML engine that ranks preprocessing by model candidates with a meta learner trained on past runs, next to a benchmark over 15 datasets built to measure whether that learned ranking actually beats proxy and random baselines.
+
+  quoted from  [project] MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+
+  mode=extract
+
+=== what is his favorite banana bread recipe
+
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 0

@@ -1,0 +1,127 @@
+# Last check, run on commit 9caad84.
+$ uv run pytest -q -rs
+..........................F............................................. [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 95%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+
+    @pytest.mark.slow
+    def test_eval_floor():
+        out = run(modes=("bm25", "hybrid+rerank"))
+        by = {r["mode"]: r for r in out["rows"]}
+        # Floor set on the earlier 48 questions: 0.979, and 0.958 with the rerank removed.
+        # The current 45 questions read 0.933, so this test fails. The floor stays.
+>       assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E       assert 0.9333333333333333 >= 0.97
+
+tests/test_retrieval.py:59: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  ~/Desktop/Projects/profile-rag/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  ~/Desktop/Projects/profile-rag/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 225 passed, 2 warnings in 69.85s (0:01:09)
+exit 1
+$ uv run ruff check .
+All checks passed!
+exit 0
+$ uv run python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.822  0.933  0.876
+faq hit rate on bank: 0.400
+unanswerable questions given an answer: 3 of 111 ['what is the best laptop to buy', 'does he have a twin brother', 'has he taught at a university']
+listed skills named by 'does he know X': 52 of 52, missed: []
+unlisted skills given an answer: 0 of 22 []
+answers that say the expected words: 21 of 25 (written by an agent after the code, not an independent score), missed: ['how much time does MetaLearnML save', 'what F1 score does racket-vision reach', 'which databases can ChatDB query', 'does the Attention Drift Detector save video']
+
+# Held-out questions (eval/holdout.jsonl), hybrid+rerank
+{'mode': 'hybrid+rerank', 'n': 16, 'recall@1': 0.875, 'recall@3': 1.0, 'mrr': 0.9375}
+
+$ uv run python scripts/bench.py   # this laptop, not the free host
+start: 0.57 s (two search models and the index)
+prepared answers: 12, median 6 ms, slowest 9 ms
+searched answers: 18, median 202 ms, slowest 352 ms
+
+# The saved outputs 31-demo, 33-eval and 34-quote-check were made again: same text. The 26 questions of
+# 32-everyday-questions gave the same output, and the 48 wordings of 35-wordings-before-after the same kind of answer.
+# The web page script, run in Node with fresh answers (script: header of 24-web-page-check.txt): exit 0.
+
+# More everyday wordings that no test asks, through profile_rag.retrieve.answer (answers cut at 105 characters)
+
+## before the everyday questions work (code of commit 02dc028)
+quote      | what is his most impressive project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+quote      | what is his most interesting project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+quote      | what is his most important project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+prepared   | what is his most notable project -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+prepared   | what is his most recent project -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+quote      | most recent project -> Failure mode: Precision is 0.665: about 1 in 3 predicted points is wrong. Most test errors are false posi
+prepared   | what are his most impressive projects -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+prepared   | what are his top 3 projects -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+prepared   | what are his other projects -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+prepared   | what other projects does he have -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+prepared   | name his projects -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+prepared   | what are the names of his projects -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+no answer  | what personal projects does he have -> 
+prepared   | what else has he built -> Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation i
+quote      | how many projects are there -> Evidence: Run ledger: 217 logged runs and 1,586 events from 2026-09-27 to 2026-10-04; 14 approval cards i
+quote      | what are his most important skills -> Data & Retrieval: SQL, ChromaDB, pgvector, Vector Search, PostgreSQL, SQLAlchemy, SQLite, Plotly
+quote      | has he ever used AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+no answer  | has he ever used Kubernetes -> 
+quote      | can he use AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+quote      | AWS experience -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+quote      | AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+quote      | Python -> Evidence: 1,976 Python tests and 138 frontend tests passing
+quote      | FastAPI -> Constraint: Local only. The FastAPI server binds to 127.0.0.1, so other machines cannot reach it.
+quote      | RAG -> Tags: LlamaIndex, ChromaDB, BM25, FastAPI, ONNX, Docker, Python. Status: SHIPPED.
+quote      | current job -> Evidence: Two mixing engines selectable per job: a frozen byte faithful vendor of the April 2026 algorith
+quote      | job -> Company Agents: An Executable Map of a Company's Roles. Company functions down to role agents, with a ver
+
+## now (code of commit 9caad84)
+quote      | what is his most impressive project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+quote      | what is his most interesting project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+quote      | what is his most important project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+quote      | what is his most notable project -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+no answer  | what is his most recent project -> 
+quote      | most recent project -> Failure mode: Precision is 0.665: about 1 in 3 predicted points is wrong. Most test errors are false posi
+quote      | what are his most impressive projects -> Problem: A personalised agent accumulates far more material than a context window holds, so every turn is
+quote      | what are his top 3 projects -> Architecture: Three stacked frames -> 9 channel MobileNetV3 Large stem -> heatmap head -> heatmap peak ->
+quote      | what are his other projects -> Failure mode: One dataset, tennis only. No other racket sport is measured.
+quote      | what other projects does he have -> Architecture: Chat page → converse hop (reply now, or start a job) → job loop: Gemini digest, Claude plan
+quote      | name his projects -> Evidence: mutate.py breaks each gate rule and requires its named test to fail: 27 of 27 red (the reposito
+quote      | what are the names of his projects -> Architecture: Chat page → converse hop (reply now, or start a job) → job loop: Gemini digest, Claude plan
+no answer  | what personal projects does he have -> 
+no answer  | what else has he built -> 
+quote      | how many projects are there -> Evidence: Run ledger: 217 logged runs and 1,586 events from 2026-09-27 to 2026-10-04; 14 approval cards i
+quote      | what are his most important skills -> Data & Retrieval: SQL, ChromaDB, pgvector, Vector Search, PostgreSQL, SQLAlchemy, SQLite, Plotly
+quote      | has he ever used AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+no answer  | has he ever used Kubernetes -> 
+quote      | can he use AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+quote      | AWS experience -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+quote      | AWS -> Evidence: Documents its own recall gaps rather than hiding them: on 2026-09-17 a line holding an AWS secr
+quote      | Python -> Evidence: 1,976 Python tests and 138 frontend tests passing
+quote      | FastAPI -> Constraint: Local only. The FastAPI server binds to 127.0.0.1, so other machines cannot reach it.
+quote      | RAG -> Tags: LlamaIndex, ChromaDB, BM25, FastAPI, ONNX, Docker, Python. Status: SHIPPED.
+quote      | current job -> Evidence: Two mixing engines selectable per job: a frozen byte faithful vendor of the April 2026 algorith
+quote      | job -> Company Agents: An Executable Map of a Company's Roles. Company functions down to role agents, with a ver
+
+# Ten ways to ask about each of the 52 listed skills: how many answers name the skill, and how many quote a skills list first
+X                            named 48, another quote 2, no answer 2, skills list first 14
+X experience                 named 48, another quote 3, no answer 1, skills list first 14
+does he have X experience    named 46, another quote 1, no answer 5, skills list first 25
+can he use X                 named 49, another quote 1, no answer 2, skills list first 24
+is he good at X              named 50, another quote 0, no answer 2, skills list first 24
+experience with X            named 47, another quote 3, no answer 2, skills list first 14
+has he worked with X         named 52, another quote 0, no answer 0, skills list first 52
+does he work with X          named 47, another quote 3, no answer 2, skills list first 20
+has he ever used X           named 49, another quote 1, no answer 2, skills list first 20
+does he know how to use X    named 36, another quote 2, no answer 14, skills list first 23

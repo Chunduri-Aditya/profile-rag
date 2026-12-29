@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>profile-rag: ask a portfolio a question</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --ink: #1f2423; --soft: #59625f; --line: #dcdfd9; --panel: #f1f1ec; --accent: #0b6e69; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141817; --ink: #e6e9e6; --soft: #a3ada9; --line: #303735; --panel: #1c2220; --accent: #5cc9c0; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 .75rem; letter-spacing: -.01em; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 3.5rem 0 .75rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--soft); }
+li { margin-bottom: .6rem; }
+li::marker { color: var(--accent); font-weight: 600; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 1rem 1.1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: .84rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd { border-color: var(--accent); margin-bottom: 1rem; }
+.scroll { overflow-x: auto; margin-bottom: 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .65rem .9rem .65rem 0; border-bottom: 1px solid var(--line); }
+th:not(:first-child), td:not(:first-child) { white-space: nowrap; }
+.path { display: block; width: 100%; max-width: 420px; height: auto; }
+.path text { font-size: 13px; text-anchor: middle; fill: var(--ink); }
+.path .note text { font-size: 12px; fill: var(--soft); }
+.path .flow path { fill: none; stroke: var(--soft); stroke-width: 1.5; }
+.path .flow .head { fill: var(--soft); stroke: none; }
+.path .ask rect { fill: var(--panel); stroke: var(--line); }
+.path .get rect { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+figure { margin: 0 0 2rem; }
+figcaption { margin-top: .6rem; color: var(--soft); max-width: 65ch; font-size: .98rem; }
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>profile-rag</h1>
+<p class="lead">Ask a question about one person's work and get the answer from their own website, with a link to where it says so.</p>
+<p>The person is Aditya Chunduri, a machine learning engineer. This is the program behind the Ask box on <a href="https://chunduri-aditya.github.io/Portfolio/">his portfolio site</a>. The copy deployed there is older than this page and does not have the latest changes.</p>
+
+<h2>The problem</h2>
+<p>A recruiter opens a portfolio site. It has many projects and long pages. They have one question: has this person used PyTorch, a common tool for building AI models? Finding out means opening page after page.</p>
+<p>A chatbot would be faster. But the program behind most chatbots, called a language model, writes new sentences of its own, and some of them can be wrong. When the subject is someone's work history, a made up answer is worse than no answer.</p>
+
+<h2>What it does</h2>
+<p>You type a question in everyday words. The program works through these steps and stops at the first one that fits:</p>
+<figure>
+<svg class="path" viewBox="0 0 360 446" role="img" aria-labelledby="path-title">
+<title id="path-title">The path of a question. The program asks in turn: does it ask for a list, is it a common question, does it ask about one skill, is a passage close enough. The first yes gives the answer. If every step says no, there is no answer.</title>
+<g class="flow">
+<path d="M98 37v24M98 117v28M98 201v28M98 285v28M98 369v28"/>
+<path d="M196 89h38M196 173h38M196 257h38M196 341h38"/>
+<path class="head" d="M94 56l4 6 4-6zM94 140l4 6 4-6zM94 224l4 6 4-6zM94 308l4 6 4-6zM94 392l4 6 4-6zM230 85l6 4-6 4zM230 169l6 4-6 4zM230 253l6 4-6 4zM230 337l6 4-6 4z"/>
+</g>
+<g class="ask">
+<rect x="1" y="1" width="195" height="36" rx="8"/>
+<rect x="1" y="61" width="195" height="56" rx="8"/><rect x="1" y="145" width="195" height="56" rx="8"/>
+<rect x="1" y="229" width="195" height="56" rx="8"/><rect x="1" y="313" width="195" height="56" rx="8"/>
+</g>
+<g class="get">
+<rect x="236" y="61" width="123" height="56" rx="8"/><rect x="236" y="145" width="123" height="56" rx="8"/>
+<rect x="236" y="229" width="123" height="56" rx="8"/><rect x="236" y="313" width="123" height="56" rx="8"/>
+<rect x="1" y="397" width="195" height="40" rx="8"/>
+</g>
+<g class="words">
+<text x="98" y="24">You type a question</text>
+<text x="98" y="94">Does it ask for a list?</text>
+<text x="98" y="178">Is it a common question?</text>
+<text x="98" y="262">Does it ask about one skill?</text>
+<text x="98" y="337">Search the site's text.</text><text x="98" y="354">Is a passage close?</text>
+<text x="98" y="422">No answer</text>
+<text x="297" y="94">The whole list</text>
+<text x="297" y="169">An answer</text><text x="297" y="186">prepared earlier</text>
+<text x="297" y="245">The list that</text><text x="297" y="262">names the skill,</text><text x="297" y="279">or no answer</text>
+<text x="297" y="337">Sentences from</text><text x="297" y="354">the best passage</text>
+</g>
+<g class="note">
+<text x="215" y="83">yes</text><text x="215" y="167">yes</text><text x="215" y="251">yes</text><text x="215" y="335">yes</text>
+<text x="112" y="135">no</text><text x="112" y="219">no</text><text x="112" y="303">no</text><text x="112" y="387">no</text>
+</g>
+</svg>
+<figcaption>Every answer comes with a link to the site. Some skill questions that no list can answer go on to the search.</figcaption>
+</figure>
+<ol>
+<li><strong>Does it ask for a list?</strong> "List his projects" or "what are his skills" gets the whole list, copied from the site, with a link on every line. So do other common wordings, such as "name his projects" or "what is his most impressive project". A single word such as "education" or "job" goes straight to the right prepared answer. So does "previous work experience", which gets his work history.</li>
+<li><strong>Is it a common question?</strong> For a short list of common questions, the answer was written ahead of time from the site's text. If yours is close to one of them, you get that answer, and it says which question it was written for.</li>
+<li><strong>Does it ask about one skill?</strong> For "does he know C++", the program looks in the site's skills lists, in their headings, and in the labels on each project. If the skill is not there, it says it has no answer. Other ways to ask, such as "C++ experience" or just "C++", start with the same skills lists. If no list has the word, they go on to the search, and "Tableau experience" finds a job that names Tableau, a tool for charts. "Does he know how to use ONNX", a file format for AI models, finds no list and no job, so it gets the labels of the project that names it.</li>
+<li><strong>If not, it searches.</strong> The site's text is cut into short passages. The program looks for passages that share your words, and for passages that mean something similar. A second, slower check then reads your question next to each candidate and puts the best one first.</li>
+<li><strong>It copies out the answer.</strong> You get sentences from the best passage, unchanged. Where it skips sentences in between, you see <code>[...]</code>. A longer passage can go on after the quote, and that is not marked.</li>
+<li><strong>If nothing is close enough, it says it has no answer.</strong></li>
+</ol>
+<p>No language model writes any part of the reply. There is no account and no paid key.</p>
+<p>The "rag" in the name is short for retrieval augmented generation: looking things up before answering. This project keeps the looking up and leaves out the text generation.</p>
+
+<h2>See it work</h2>
+<p>This is one real run. The command first prepares the text for searching, then asks six questions.</p>
+<pre class="cmd">$ ./scripts/demo.sh</pre>
+<figure>
+<pre>indexed 453 chunks</pre>
+<figcaption>It read the site's text and cut it into 453 short passages.</figcaption>
+</figure>
+<figure>
+<pre>=== has he used PyTorch
+
+Prepared answer to: Does Aditya know PyTorch?
+
+Yes. PyTorch is listed in his ML &amp; Modeling skills, beside Python, TensorFlow, Keras, Scikit-learn, NumPy and Pandas, and he trained two separate PyTorch models at USC.
+
+  source  [skills] ML &amp; Modeling  https://chunduri-aditya.github.io/Portfolio/#skills
+  source  [experience] USC — Viterbi School of Engineering, Research Assistant · Computer Vision &amp; Medical Imaging  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=faq</pre>
+<figcaption>The recruiter's question from the top of this page. It is a common one, so the answer was prepared ahead of time. The first line says which question that answer was written for. The links show where it comes from: a list of skills and a past job.</figcaption>
+</figure>
+<figure>
+<pre>=== where did he work
+
+Prepared answer to: Where has Aditya worked before?
+
+Five places, newest first. AI/ML Engineer Intern at Easley Dunn Productions (Aug 2026 to Oct 2026), Research Assistant at USC Viterbi School of Engineering (Jun 2024 to Dec 2024), Data Analyst Intern at Yashoda Hospitals (Nov 2022 to May 2023), Automation Engineering Intern at RB Associates (Aug 2021 to Sep 2022), and Research Intern at SSN College of Engineering (May 2021 to Jun 2021).
+
+  source  [experience] Easley Dunn Productions, Inc., AI/ML Engineer Intern · Gameplay Analyzer Team  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=faq</pre>
+<figcaption>Another common question, asked in other words than the prepared one. All five jobs are in one section of the site, so there is one link.</figcaption>
+</figure>
+<figure>
+<pre>=== does traderbot trade with real money
+
+Tradeoff: Paper endpoint only: the gate runs end to end with no money at risk, and it says nothing about markets
+
+  quoted from  [project] traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
+
+  mode=extract</pre>
+<figcaption>Not on the prepared list, so it searched. Traderbot is one of his projects: a program that suggests buying shares and waits for a person to approve. The answer is no. A "paper" account trades with pretend money. The word "Tradeoff" is a label from the site, copied with the sentence.</figcaption>
+</figure>
+<figure>
+<pre>=== why did racket-vision split the data by whole video
+
+Decision: Split by whole video, not by frame. Neighbouring frames are near copies. A frame split would put one frame of a rally in training and the next in test, and the score would measure memory.
+
+  quoted from  [project] racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+
+  mode=extract</pre>
+<figcaption>The question asks "why", and it found the passage that gives the reason.</figcaption>
+</figure>
+<figure>
+<pre>=== did the meta-learner actually speed up AutoML
+
+MetaLearnML: Meta-Learned AutoML Ranking, Measured Against Its Baselines. I built an AutoML ranker, then the benchmark that proved it does not save time, and I kept that result. MetaLearnML is a tabular AutoML engine that ranks preprocessing by model candidates with a meta learner trained on past runs, next to a benchmark over 15 datasets built to measure whether that learned ranking actually beats proxy and random baselines.
+
+  quoted from  [project] MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+
+  mode=extract</pre>
+<figcaption>AutoML is software that picks a prediction method for you. The honest answer is no, and that is what comes back.</figcaption>
+</figure>
+<figure>
+<pre>=== what is his favorite banana bread recipe
+
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?</pre>
+<figcaption>The site says nothing about baking. The program says so and offers questions it can answer, instead of guessing.</figcaption>
+</figure>
+<p>A page marked <code>source</code> or <code>quoted from</code> is where the answer comes from. A search can add other pages that matched, marked <code>see also</code>. The last line, after <code>mode=</code>, is a note for programmers. It says whether the answer was prepared or copied.</p>
+<p>The full output is in <a href="evidence/53-demo.txt">evidence/53-demo.txt</a>.</p>
+<p>Three more everyday questions, asked one at a time:</p>
+<figure>
+<pre>$ uv run profile-rag "list his projects"
+Agent Shield  https://chunduri-aditya.github.io/Portfolio/work/agent-shield/
+twin  https://chunduri-aditya.github.io/Portfolio/work/twin/
+AI RemixMate  https://chunduri-aditya.github.io/Portfolio/work/ai-remixmate/
+AkashicTree  https://chunduri-aditya.github.io/Portfolio/#work
+AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
+racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+SpectraGuard  https://chunduri-aditya.github.io/Portfolio/work/spectraguard/
+traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
+Freeze Gate  https://chunduri-aditya.github.io/Portfolio/#work
+Attention Drift Detector  https://chunduri-aditya.github.io/Portfolio/#work
+Sourcewarden  https://chunduri-aditya.github.io/Portfolio/work/sourcewarden/
+MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+profile-rag  https://chunduri-aditya.github.io/Portfolio/#work
+ChatDB  https://chunduri-aditya.github.io/Portfolio/#work
+taintgate  https://chunduri-aditya.github.io/Portfolio/work/taintgate/
+Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+Persona RAG  https://chunduri-aditya.github.io/Portfolio/work/persona-rag/
+
+  mode=extract</pre>
+<figcaption>All 17 projects, in the site's own order. Five of them share one link, to the project section of the site.</figcaption>
+</figure>
+<figure>
+<pre>$ uv run profile-rag "what experience does he have with RAG"
+Prepared answer to: What is Aditya's experience with RAG and retrieval?
+
+AI Health Journal retrieves past entries with optional Chroma or pgvector backends, profile-rag fuses BM25 and vector search and reranks the hits, and Sourcewarden searches n8n documentation with hashed word vectors plus keyword overlap.
+
+  source  [skills] Data &amp; Retrieval  https://chunduri-aditya.github.io/Portfolio/#skills
+  source  [project] AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
+  source  [project] profile-rag  https://chunduri-aditya.github.io/Portfolio/#work
+  source  [project] Sourcewarden  https://chunduri-aditya.github.io/Portfolio/work/sourcewarden/
+
+  mode=faq</pre>
+<figcaption>A prepared answer that draws on four pages names all four.</figcaption>
+</figure>
+<figure>
+<pre>$ uv run profile-rag "does he know AWS"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?</pre>
+<figcaption>AWS is Amazon's cloud service. No skills list names it, so there is no answer.</figcaption>
+</figure>
+<p>More of these, with the exact output, are in <a href="evidence/54-everyday-questions.txt">evidence/54-everyday-questions.txt</a>. The same question can be asked in many ways: <a href="evidence/42-wordings-before-after.txt">evidence/42-wordings-before-after.txt</a> shows 62 wordings with today's answers and those of two older versions.</p>
+
+<h2>How well it works</h2>
+<p>Saying no at the right time matters most when the subject is a person. The first three rows test that from both sides. The last two rate the search.</p>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Best is</th></tr></thead>
+<tbody>
+<tr><td>Questions the site cannot answer, such as "did Aditya work at Google", that got an answer anyway.</td><td>3 of 111</td><td>0</td></tr>
+<tr><td>"Does he know X", for skills that no skills list and no project label names, such as AWS, that got an answer anyway.</td><td>0 of 22</td><td>0</td></tr>
+<tr><td>"Does he know X", for every skill the site lists, where the answer names that skill.</td><td>52 of 52</td><td>52</td></tr>
+<tr><td>Test questions where the search put a right passage first.</td><td>37 of 45</td><td>45</td></tr>
+<tr><td>Test questions where a right passage was among the first three.</td><td>42 of 45</td><td>45</td></tr>
+</tbody>
+</table>
+</div>
+<p>The skill questions are looked up in the lists and not searched, so those two rows show that the lookup works, not that the search is good. Most of the 111 questions were also used to choose the settings, so new questions may do a little worse. The output is in <a href="evidence/55-eval.txt">evidence/55-eval.txt</a>. Eleven other ways to ask about a skill, such as "has he ever used X" and "X experience", give the same 0 of 22 and 52 of 52 (<a href="evidence/57-skill-questions.txt">evidence/57-skill-questions.txt</a>).</p>
+<p>Another check tested the promise that search answers are copied, not written. Out of 61 test questions, 43 were answered by search, and all 43 answers were made only of sentences found in their source. In four list answers, every line is copied too, except one fixed sentence for "best project": "The site does not rank them." (<a href="evidence/56-quote-check.txt">evidence/56-quote-check.txt</a>).</p>
+<p>It is quick on a laptop: about 0.2 seconds for a typical search, and far less for a prepared answer (<a href="evidence/59-speed.txt">evidence/59-speed.txt</a>). The speed of the deployed copy was not measured this time.</p>
+
+<h2>How it helps you</h2>
+<ul>
+<li><strong>If you are hiring,</strong> you can ask "where did he work" and check the source in one click.</li>
+<li><strong>If you have a portfolio,</strong> visitors get sentences copied from your site, or an answer you prepared ahead of time. No program writes new claims about you. To use it for your own site, swap in your text (<code>corpus/portfolio.jsonl</code>), your prepared answers (<code>faq.yaml</code>), your name (in <code>src/profile_rag/retrieve.py</code> and <code>src/profile_rag/static/index.html</code>) and your test questions (<code>eval/</code>).</li>
+<li><strong>If you build software,</strong> it is a small working example of question answering that calls no paid AI service and says when it has no answer.</li>
+</ul>
+
+<h2>What it does not do yet</h2>
+<ul>
+<li><strong>It sometimes picks the wrong passage.</strong> The answer is copied from the passage it puts first, and that is a right one for 82% of the test questions. A right one is among the first three for 93%. The project's goal for the first three is 97%. One of its 384 automatic tests fails for this reason, and it is left failing instead of lowering the goal (<a href="evidence/60-tests.txt">evidence/60-tests.txt</a>).</li>
+<li><strong>It can quote a fact that sits next to the right one.</strong> Asked "what F1 score does racket-vision reach", it gives the score of the program that racket-vision was compared with. In an extra check, 21 of 25 answers contained the expected words. An AI agent wrote those 25 questions after the program, so that is not an independent score (<a href="evidence/55-eval.txt">evidence/55-eval.txt</a>).</li>
+<li><strong>That 82% and 93% score skips the prepared answers.</strong> It rates the search alone. All test questions were written for the project, not collected from real visitors.</li>
+<li><strong>It can answer a nearby question instead of saying no.</strong> Asked "does he have a PhD", it lists the two degrees he has and does not say no. The line "Prepared answer to: What degree does Aditya have?" shows what happened. Asked "does he have a twin brother", it describes his project called twin (<a href="evidence/54-everyday-questions.txt">evidence/54-everyday-questions.txt</a>).</li>
+<li><strong>Ask for only some of his projects, and it can quote an unrelated line.</strong> The program knows a fixed set of words for list questions. "What projects is he currently working on" and "what projects has he shipped" have a word outside that set, and the whole list would be a wrong answer. So they go to the search, which quotes a line that does not answer them (<a href="evidence/42-wordings-before-after.txt">evidence/42-wordings-before-after.txt</a>).</li>
+<li><strong>It can say "No answer" when the site does cover the question.</strong> "Has he used Tableau" finds nothing, because Tableau is named only in the text of a job, and that way of asking looks only at skills lists and project labels. "Has he worked with medical data" finds nothing for the same reason (<a href="evidence/final-check1-tests.txt">evidence/final-check1-tests.txt</a>). "Has he ever used Tableau" and "Tableau experience" do find the job. "Healthcare experience" finds nothing, because the site says "hospital" and "medical" but never "healthcare". "Software engineering experience" finds nothing for the same reason: the site never uses that phrase (<a href="evidence/58-experience-questions.txt">evidence/58-experience-questions.txt</a>). "Does he know AI" finds nothing either, because no list or label has just that name. The same goes for "does he know Llama", because the label says "Llama 3.1 8B". That is the price of not quoting unrelated lines (<a href="evidence/54-everyday-questions.txt">evidence/54-everyday-questions.txt</a>).</li>
+<li><strong>Some short questions about his jobs miss.</strong> "Work experience" and "job" get his work history. But "work history", "last job" and "current role" quote an unrelated line from one of his projects, and "previous jobs" gets no answer (<a href="evidence/final-check1-tests.txt">evidence/final-check1-tests.txt</a>).</li>
+<li><strong>A tool name alone can get an unrelated quote.</strong> "Does he know AWS" and "AWS experience" get no answer, as they should. The single word "AWS" goes to the search, which quotes a line about an AWS key in one of his projects. Of 22 tools the site does not list, that happens for two, AWS and Go (<a href="evidence/57-skill-questions.txt">evidence/57-skill-questions.txt</a>).</li>
+<li><strong>Four prepared answers say something the stored copy of the site does not.</strong> These are the MIT license of Agent Shield, his second research preprint, the number of actions Sourcewarden is designed to block and the 30 minute limit in taintgate. So the links under those answers may not show these four facts. A test lists them, so they are not forgotten.</li>
+<li><strong>It does not correct typing mistakes,</strong> and it understands English only. It knows a few other spellings of project names, such as "agentshield".</li>
+<li><strong>Quotes can read stiffly.</strong> Some begin with a label that is stored in front of the text, such as "Decision:" or "Tradeoff:".</li>
+<li><strong>It knows only a copy of the site.</strong> The copy is updated by hand, so it can fall behind. Today it lacks that second preprint, and it describes this very tool with an old score and an old number of tests.</li>
+</ul>
+
+<h2>What is left to do</h2>
+<p>These steps need a decision by the owner, an account, or a normal terminal. This page was made without opening a network port or a browser.</p>
+<ol>
+<li><strong>Read what is shown word for word</strong> before it goes live: the prepared answers in <code>faq.yaml</code> (three are new: where he has worked, PyTorch, and vector databases), the extra phrasings listed under <code>also</code>, and the sentence "The site does not rank them.", which now also appears for words such as "main", "recent" or "most impressive".</li>
+<li><strong>Decide on the answer key.</strong> The search still misses three test questions. For two of them it finds a passage that states the right answer, but the test's answer key does not list that passage. Accepting both would bring the score to 98%, above the goal, and the failing test would pass (<a href="evidence/15-answer-key-question.txt">evidence/15-answer-key-question.txt</a>).</li>
+<li><strong>Decide about tools named only in job texts,</strong> such as Tableau. "Has he used Tableau" gets no answer, while "has he ever used Tableau" quotes the job. Adding such tools to the skills list on the site would make both work.</li>
+<li><strong>Update the site's text, then refresh the copy here.</strong> The site's entry about this tool needs the current score and test count. After that, rebuild and rerun the tests.</li>
+<li><strong>Check what was not checked here:</strong> the web page and service on a real port, the Docker build, the first download of the two search models, and this page in a browser and on a phone.
+<pre class="cmd">uv run uvicorn profile_rag.api:app --port 8017</pre>
+<pre class="cmd">docker build -t profile-rag:check . &amp;&amp; docker run --rm -p 8000:8000 profile-rag:check</pre></li>
+<li><strong>Merge, push and deploy.</strong> The public service does not have these changes yet. The first push also starts the automatic test run on GitHub, which has never run.</li>
+<li><strong>Tell the service how many proxies stand in front of it.</strong> A proxy is a computer of the host that passes requests on. Without this setting, all visitors may share one limit on questions per minute. The setting is <code>PROFILE_RAG_TRUSTED_PROXY_HOPS</code>.</li>
+<li><strong>Make the site show the new fields.</strong> The Portfolio page has to print <code>matched_question</code> (which prepared question was answered) and <code>items</code> (a link for each line of a list). A prepared answer can now come with several sources, so check how the site shows them.</li>
+<li><strong>Set up a regular check that the service is up.</strong> The deployed service has a cold start delay.</li>
+<li><strong>Try a larger model for the second check.</strong> It may raise the score. It was not downloaded here.</li>
+</ol>
+
+<h2>Try it</h2>
+<ol>
+<li>Install <a href="https://docs.astral.sh/uv/">uv</a>, a free tool that sets up Python projects.</li>
+<li>Open a terminal and get the project. The changes described here are in this copy only after the owner has published them.
+<pre class="cmd">git clone https://github.com/Chunduri-Aditya/profile-rag.git
+cd profile-rag</pre></li>
+<li>Run the demo. The first run downloads the Python packages and two small search models, so it needs the internet.
+<pre class="cmd">./scripts/demo.sh</pre></li>
+<li>Ask your own question.
+<pre class="cmd">uv run profile-rag "what computer vision work has he done"</pre></li>
+</ol>
+
+<h2>Try it in a browser</h2>
+<p>After the demo, this command starts a small web page on your own computer. Then open <code>http://127.0.0.1:8000/</code> in a browser.</p>
+<pre class="cmd">FASTEMBED_CACHE_PATH="$HOME/.cache/fastembed" uv run uvicorn profile_rag.api:app</pre>
+<p>The page has a box for your question and six example questions to click. Under the box you see the answer, the prepared question it belongs to, and the links. The page loads nothing from other websites.</p>
+<p>Nobody has looked at it on a screen yet. Its code was only run against a stand-in for a browser (<a href="evidence/24-web-page-check.txt">evidence/24-web-page-check.txt</a>).</p>
+
+<footer>Every result on this page comes from a file in <a href="evidence/">evidence/</a>, saved from commands run on 26 and 27 December 2026.</footer>
+</main>
+</body>
+</html>

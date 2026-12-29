@@ -40,10 +40,26 @@ def main(argv: list[str] | None = None) -> int:
         for s in out["suggestions"][:6]:
             print(f"  - {s}")
         return 1
-    print(out["answer"])
-    print()
-    for s in out["sources"]:
-        print(f"  [{s['section']}] {s['title']}  {s['url']}")
+    if out["mode"] == "faq":
+        print(f"Prepared answer to: {out['matched_question']}\n")
+    if "items" in out:
+        # A list: its last lines are the items, one each, so every line gets its own link.
+        lines = out["answer"].split("\n")
+        first = len(lines) - len(out["items"])
+        for line in lines[:first]:
+            print(line)
+        for line, item in zip(lines[first:], out["items"]):
+            print(f"{line}  {item['url']}")
+    else:
+        print(out["answer"])
+        print()
+        prepared, printed = out["mode"] == "faq", set()
+        label = "source" if prepared else "quoted from"
+        for s in out["sources"]:
+            if s["url"] not in printed:
+                print(f"  {label}  [{s['section']}] {s['title']}  {s['url']}")
+                label = "source" if prepared else "see also"
+                printed.add(s["url"])
     print(f"\n  mode={out['mode']}")
     return 0
 

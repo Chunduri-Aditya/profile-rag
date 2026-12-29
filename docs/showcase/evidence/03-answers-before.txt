@@ -1,0 +1,39 @@
+# starting commit 3f86d0b: four questions a visitor would ask
+=== what are his publications
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit 1
+
+=== does he know PyTorch
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit 1
+
+=== where has Aditya worked
+San Francisco, CA.
+
+  [profile] Aditya Chunduri  https://chunduri-aditya.github.io/Portfolio/
+
+  mode=faq
+exit 0
+
+=== how many tests does traderbot have
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit 1
+

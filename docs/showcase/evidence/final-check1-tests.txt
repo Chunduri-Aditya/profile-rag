@@ -1,0 +1,342 @@
+# Final check 1 of the closing round. The code is commit fe64d3d (last code change: bcc2ac2). README and demo page had their final text.
+$ uv run pytest -q -rs --disable-warnings   # temp folders moved for this sandbox
+..........................F............................................. [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 93%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+
+    @pytest.mark.slow
+    def test_eval_floor():
+        out = run(modes=("bm25", "hybrid+rerank"))
+        by = {r["mode"]: r for r in out["rows"]}
+        # Floor set on the earlier 48 questions: 0.979, and 0.958 with the rerank removed.
+        # The current 45 questions read 0.933, so this test fails. The floor stays.
+>       assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E       assert 0.9333333333333333 >= 0.97
+
+tests/test_retrieval.py:59: AssertionError
+1 failed, 383 passed, 2 warnings in 97.46s (0:01:37)
+exit code: 1
+
+$ uv run ruff check .
+All checks passed!
+exit code: 0
+
+# Is the one failing test older than this work? The same question with the search code of the starting commit:
+search code of 02dc028: a right passage in the first three for 42 of 45 = 0.933
+
+$ uv run python -m profile_rag.eval
+mode               n    r@1    r@3    mrr
+bm25              45  0.578  0.778  0.700
+dense             45  0.711  0.822  0.780
+hybrid            45  0.711  0.889  0.797
+hybrid+rerank     45  0.822  0.933  0.876
+faq hit rate on bank: 0.400
+unanswerable questions given an answer: 3 of 111 ['what is the best laptop to buy', 'does he have a twin brother', 'has he taught at a university']
+listed skills named by 'does he know X': 52 of 52, missed: []
+unlisted skills given an answer: 0 of 22 []
+answers that say the expected words: 21 of 25 (written by an agent after the code, not an independent score), missed: ['how much time does MetaLearnML save', 'what F1 score does racket-vision reach', 'which databases can ChatDB query', 'does the Attention Drift Detector save video']
+
+$ uv run python scripts/bench.py   # this laptop, not the free host
+start: 0.53 s (two search models and the index)
+prepared answers: 12, median 6 ms, slowest 10 ms
+searched answers: 18, median 185 ms, slowest 296 ms
+These times are for this computer, not the free host.
+
+# The quote check (script: header of 56-quote-check.txt)
+61 questions; {'faq': 18, 'extract': 43}
+search answers made only of sentences copied from their first source: 43 of 43
+of these, shown with a [...] where sentences were left out: 4
+longest search answer: 465 characters
+
+list answer 'projects': 17 lines copied from the site, other: []
+list answer 'best project': 17 lines copied from the site, other: ['The site does not rank them.']
+list answer 'skills': 6 lines copied from the site, other: []
+list answer 'which projects use PyTorch': 3 lines copied from the site, other: []
+
+# Ways to ask about one skill, counted again with a new script
+52 listed, 22 unlisted, 53 label only (my own count)
+does he know X                   listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+has he worked with X             listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+has he ever used X               listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+did he ever use X                listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+can he use X                     listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+does he work with X              listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+does he know how to use X        listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+is he good at X                  listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+does he have X experience        listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+X experience                     listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+experience with X                listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+what is his experience with X    listed named 52 of 52 [] | label only without answer [] | unlisted answered []
+X                                listed named 52 of 52 [] | label only without answer [] | unlisted answered ['AWS', 'Go']
+
+# The repair of this round: questions about his experience that name no skill (428be46 is the code before it)
+20 wordings -> work history: now 20 of 20 | at 428be46 0
+   does he have experience in the industry | before: no answer | now: Where has Aditya worked before?
+   any relevant experience | before: no answer | now: Where has Aditya worked before?
+   experience in previous roles | before: no answer | now: Where has Aditya worked before?
+   hands-on experience | before: no answer | now: Where has Aditya worked before?
+   earlier experience | before: no answer | now: Where has Aditya worked before?
+   commercial experience | before: no answer | now: Where has Aditya worked before?
+   industrial experience | before: no answer | now: Where has Aditya worked before?
+   other experience | before: no answer | now: Where has Aditya worked before?
+   additional experience | before: no answer | now: Where has Aditya worked before?
+questions.jsonl 45 questions, answers changed since 428be46: []
+holdout.jsonl 16 questions, answers changed since 428be46: []
+unanswerable.jsonl 111 questions, answers changed since 428be46: []
+answers.jsonl 25 questions, answers changed since 428be46: []
+unlisted_skills.jsonl 22 questions, answers changed since 428be46: []
+
+# 48 saved everyday questions (54-everyday-questions.txt) asked again: 48 give the same output
+
+# Ten questions in the terminal
+$ uv run profile-rag "previous work experience"
+Prepared answer to: Where has Aditya worked before?
+
+Five places, newest first. AI/ML Engineer Intern at Easley Dunn Productions (Aug 2026 to Oct 2026), Research Assistant at USC Viterbi School of Engineering (Jun 2024 to Dec 2024), Data Analyst Intern at Yashoda Hospitals (Nov 2022 to May 2023), Automation Engineering Intern at RB Associates (Aug 2021 to Sep 2022), and Research Intern at SSN College of Engineering (May 2021 to Jun 2021).
+
+  source  [experience] Easley Dunn Productions, Inc., AI/ML Engineer Intern · Gameplay Analyzer Team  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "job experience"
+Prepared answer to: Where has Aditya worked before?
+
+Five places, newest first. AI/ML Engineer Intern at Easley Dunn Productions (Aug 2026 to Oct 2026), Research Assistant at USC Viterbi School of Engineering (Jun 2024 to Dec 2024), Data Analyst Intern at Yashoda Hospitals (Nov 2022 to May 2023), Automation Engineering Intern at RB Associates (Aug 2021 to Sep 2022), and Research Intern at SSN College of Engineering (May 2021 to Jun 2021).
+
+  source  [experience] Easley Dunn Productions, Inc., AI/ML Engineer Intern · Gameplay Analyzer Team  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "work experience"
+Prepared answer to: Where has Aditya worked before?
+
+Five places, newest first. AI/ML Engineer Intern at Easley Dunn Productions (Aug 2026 to Oct 2026), Research Assistant at USC Viterbi School of Engineering (Jun 2024 to Dec 2024), Data Analyst Intern at Yashoda Hospitals (Nov 2022 to May 2023), Automation Engineering Intern at RB Associates (Aug 2021 to Sep 2022), and Research Intern at SSN College of Engineering (May 2021 to Jun 2021).
+
+  source  [experience] Easley Dunn Productions, Inc., AI/ML Engineer Intern · Gameplay Analyzer Team  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "work history"
+Decision: Keep the working models text only. The models that plan, draft and review get no tools and no MCP servers. Account reads and web search run in a separate restricted call with only the tools they need, and every other server is denied whole. Tradeoff: A lookup answer steered by a hostile mail still stays in the quoted chat history and could steer a later turn into proposing a change. The approval card, not the split, is what bounds that.
+
+  quoted from  [project] twin  https://chunduri-aditya.github.io/Portfolio/work/twin/
+  see also  [project] Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+  see also  [project] MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "last job"
+Evidence: Live-testing passes against the running app kept catching what the shape-only test suite couldn't: a compatibility scorer marking key-clashing pairs ‘compatible,’ a library-count undercount from a partial indexing write, a duplicate song-naming policy causing request floods, and a job executor that never emitted terminal SSE frames so job cards froze at their last progress percentage forever. Each one has a regression test now
+
+  quoted from  [project] AI RemixMate  https://chunduri-aditya.github.io/Portfolio/work/ai-remixmate/
+  see also  [project] Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "current role"
+Company Agents: An Executable Map of a Company's Roles. Company functions down to role agents, with a verifier that refuses to call a blank job done. An executable map of company functions to departments to branches to jobs to role agents, with a five-layer enforcement chain: job records, branch designs, a preflight gate, context screening through Agent Shield, and generated role agents.
+
+  quoted from  [project] Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+  see also  [project] Agent Shield  https://chunduri-aditya.github.io/Portfolio/work/agent-shield/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "previous jobs"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+$ uv run profile-rag "has he worked with medical data"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+$ uv run profile-rag "medical experience"
+Fine tuned pretrained models in MLflow tracked experiments to pick the best model for each use case
+
+  quoted from  [experience] USC — Viterbi School of Engineering, Research Assistant · Computer Vision & Medical Imaging  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "software engineering experience"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+# 239 more questions a visitor may ask, chosen by the checker: the starting commit 02dc028 ("base") next to now.
+# Only the questions whose answer changed are shown.
+machine learning experience 
+   base quote      publication/Wind Power Analysis Using Machine Learning in Wind Turbines :: PUBLICATION · IJRASET VOL 11, AUG 2023: Wind Power Analysis Using Machine Learning in Wind Turbines. Forecasting wind-farm output from a live software 
+   now  quote      skills/ML & Modeling :: ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas
+data science experience 
+   base quote      experience/Yashoda Hospitals/bullet/0 :: Performed exploratory data analysis (EDA) on confidential insurance document data 
+   now  quote      education/University of Southern California :: Education: M.S., Applied Data Science from University of Southern California, Los Angeles, CA, graduated Dec 2025.
+computer vision experience 
+   base quote      experience/SSN College of Engineering/overview :: Research Intern · Computer Vision & Object Detection at SSN College of Engineering (May 2021 – Jun 2021, Remote). First taste of computer vision: runn 
+   now  quote      skills/Computer Vision & Audio :: Computer Vision & Audio: OpenCV, MediaPipe, YOLO, Segmentation, Homography, librosa, Demucs, Diffusers
+NLP experience 
+   base quote      project/chatdb/decision/0 :: Decision: Regex rules, no NLP model. For a fixed grammar of aggregate, filter and sort questions, readable rules beat a parser you cannot debug and a  
+   now  no answer   :: 
+frontend experience 
+   base quote      project/ai-remixmate/evidence/0 :: Evidence: FastAPI async job queue (SQLite write through persistence) and a React and TypeScript frontend (Vite) with SSE live job streaming and Zustan 
+   now  no answer   :: 
+Python experience 
+   base quote      experience/RB Associates/bullet/0 :: Developed Python/pandas reconciliation workflows with transaction-data standardization, schema validation, SQL storage, and rule-based matching 
+   now  quote      skills/ML & Modeling :: ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas
+SQL experience 
+   base quote      experience/RB Associates/bullet/0 :: Developed Python/pandas reconciliation workflows with transaction-data standardization, schema validation, SQL storage, and rule-based matching 
+   now  quote      skills/Data & Retrieval :: Data & Retrieval: SQL, ChromaDB, pgvector, Vector Search, PostgreSQL, SQLAlchemy, SQLite, Plotly
+PyTorch experience 
+   base quote      experience/USC — Viterbi School of Engineering/overview :: Research Assistant · Computer Vision & Medical Imaging at USC — Viterbi School of Engineering (Jun 2024 – Dec 2024, Los Angeles, CA). Trained two sepa 
+   now  quote      skills/ML & Modeling :: ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas
+teaching experience 
+   base quote      experience/USC — Viterbi School of Engineering/bullet/0 :: Trained two separate PyTorch models beside the team's TensorFlow/Keras U-Net pipeline: one to prepare the segmentation training data and one to separa 
+   now  no answer   :: 
+game experience 
+   base quote      experience/Easley Dunn Productions, Inc./bullet/2 :: Built a field map chain that merges four clips into one field frame and measures hash rows, number rows and yard spacing, and wrote up six failed appr 
+   now  no answer   :: 
+robotics experience 
+   base quote      experience/USC — Viterbi School of Engineering/bullet/1 :: Fine tuned pretrained models in MLflow tracked experiments to pick the best model for each use case 
+   now  no answer   :: 
+agent experience 
+   base quote      project/company-agents/evidence/4 :: Evidence: Agent Shield wired in as a live dependency for context screening rather than named as a design intention 
+   now  no answer   :: 
+AI safety experience 
+   base quote      project/ai-health-journal/overview :: AI Health Journal: Local RAG Journal with a Measured Safety Floor. A private journaling AI where the two claims that matter, recall and crisis safety, 
+   now  no answer   :: 
+security experience 
+   base quote      experience/SSN College of Engineering/bullet/1 :: Compared detection reliability across lighting, motion and occlusion changes, and documented the failure cases 
+   now  quote      project/sourcewarden/tags :: Tags: FastAPI, RAG, n8n, Security, Ed25519, Docker, Python. Status: SHIPPED.
+cloud experience 
+   base quote      project/ai-health-journal/tradeoff/2 :: Tradeoff: On device (private, bounded by local hardware) vs cloud (scale, leak risk). Cloud exists as an opt in gate, never a default 
+   now  no answer   :: 
+testing experience 
+   base quote      experience/Easley Dunn Productions, Inc./bullet/1 :: Grew the shared tracker's test suite from 8 to 27 passing tests, each pinning a defect the project had shipped once 
+   now  no answer   :: 
+does he have experience with machine learning 
+   base quote      publication/Wind Power Analysis Using Machine Learning in Wind Turbines :: PUBLICATION · IJRASET VOL 11, AUG 2023: Wind Power Analysis Using Machine Learning in Wind Turbines. Forecasting wind-farm output from a live software 
+   now  quote      skills/ML & Modeling :: ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas
+does he have experience with healthcare data 
+   base quote      experience/Yashoda Hospitals/overview :: Data Analyst Intern at Yashoda Hospitals (Nov 2022 – May 2023, Remote). Turned confidential insurance paperwork into something a doctor could read at  
+   now  no answer   :: 
+does he have experience with agents 
+   base no answer   ::  
+   now  quote      skills/LLM & Agent Systems :: LLM & Agent Systems: LangChain, LangGraph, Ollama, Hugging Face, RAG, Tool Use, Agent Orchestration, Context Engineering, MCP
+does he have experience with deployment 
+   base quote      project/ai-remixmate/evidence/2 :: Evidence: Wrote production deploy configuration: Caddy, systemd, Cloudflare Pages, CI, and a Python image with compose. Never deployed, and it has no  
+   now  no answer   :: 
+does he know machine learning 
+   base quote      publication/Wind Power Analysis Using Machine Learning in Wind Turbines :: PUBLICATION · IJRASET VOL 11, AUG 2023: Wind Power Analysis Using Machine Learning in Wind Turbines. Forecasting wind-farm output from a live software 
+   now  quote      skills/ML & Modeling :: ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas
+does he know NLP 
+   base quote      project/chatdb/decision/0 :: Decision: Regex rules, no NLP model. For a fixed grammar of aggregate, filter and sort questions, readable rules beat a parser you cannot debug and a  
+   now  no answer   :: 
+does he know TypeScript 
+   base no answer   ::  
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+does he know React 
+   base no answer   ::  
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+does he know Docker 
+   base quote      project/sourcewarden/evidence/7 :: Evidence: Ships as a single Docker image and degrades to a clear empty state instead of failing when the retrieval index isn't mounted 
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+does he know FastAPI 
+   base quote      project/ai-health-journal/evidence/8 :: Evidence: FastAPI service with a LangGraph agent that routes to retrieval, proposes writes and requires confirmation, with SSE streaming. Single tenan 
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+does he know OpenCV 
+   base quote      experience/SSN College of Engineering/overview :: Research Intern · Computer Vision & Object Detection at SSN College of Engineering (May 2021 – Jun 2021, Remote). First taste of computer vision: runn 
+   now  quote      skills/Computer Vision & Audio :: Computer Vision & Audio: OpenCV, MediaPipe, YOLO, Segmentation, Homography, librosa, Demucs, Diffusers
+has he used Docker 
+   base quote      project/sourcewarden/evidence/7 :: Evidence: Ships as a single Docker image and degrades to a clear empty state instead of failing when the retrieval index isn't mounted 
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+has he used React 
+   base no answer   ::  
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+has he used FastAPI 
+   base quote      project/ai-health-journal/evidence/8 :: Evidence: FastAPI service with a LangGraph agent that routes to retrieval, proposes writes and requires confirmation, with SSE streaming. Single tenan 
+   now  quote      skills/Backend & ML Systems :: Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursewor
+has he used Llama 
+   base quote      project/agent-shield/evidence/5 :: Evidence: Preliminary, n=5: Llama 3.1 8B and Llama 3.3 70B complied on all 5 prompt injection prompts (ASR 1.000). Gemini 3.5 Flash complied on 3 of 2 
+   now  no answer   :: 
+has he used Claude 
+   base quote      project/twin/evidence/7 :: Evidence: Exposed as an MCP server with four tools: Claude Code started a run and read back the answer in 28.3 s (one live run, not rerun) 
+   now  no answer   :: 
+has he used LangGraph 
+   base quote      project/ai-health-journal/evidence/8 :: Evidence: FastAPI service with a LangGraph agent that routes to retrieval, proposes writes and requires confirmation, with SSE streaming. Single tenan 
+   now  quote      skills/LLM & Agent Systems :: LLM & Agent Systems: LangChain, LangGraph, Ollama, Hugging Face, RAG, Tool Use, Agent Orchestration, Context Engineering, MCP
+has he used MongoDB 
+   base quote      project/chatdb/overview :: ChatDB: Natural Language Queries over MySQL and MongoDB. Plain English questions into SQL or a MongoDB pipeline with regex rules and no model. ChatDB: 
+   now  quote      project/chatdb/tags :: Tags: Python, Flask, pandas, SQLAlchemy, pymongo, MySQL, MongoDB, Regex. Status: COURSEWORK.
+has he used TensorFlow 
+   base quote      experience/USC — Viterbi School of Engineering/bullet/0 :: Trained two separate PyTorch models beside the team's TensorFlow/Keras U-Net pipeline: one to prepare the segmentation training data and one to separa 
+   now  quote      skills/ML & Modeling :: ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas
+what are his strongest skills 
+   base quote      skills/Computer Vision & Audio :: Computer Vision & Audio: OpenCV, MediaPipe, YOLO, Segmentation, Homography, librosa, Demucs, Diffusers 
+   now  list of 6  skills/Evaluation & Adversarial Testing :: The site does not rank them. / Evaluation & Adversarial Testing: Inspect AI, HarmBench, Red Teaming, Prompt Injection, Benchmark Design, Mutation Test
+who is Aditya 
+   base quote      profile/identity :: Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, open to work. Building agentic systems, evaluation infrastructure, and production A 
+   now  prepared   profile/identity :: Who is Aditya Chunduri?
+what has he built 
+   base prepared   profile/identity :: Who is Aditya Chunduri? 
+   now  list of 17 project/agent-shield/overview :: Agent Shield / twin / AI RemixMate / AkashicTree / AI Health Journal / racket-vision / SpectraGuard / traderbot / Freeze Gate / Attention Drift Detect
+what did he build 
+   base prepared   profile/identity :: Who is Aditya Chunduri? 
+   now  list of 17 project/agent-shield/overview :: Agent Shield / twin / AI RemixMate / AkashicTree / AI Health Journal / racket-vision / SpectraGuard / traderbot / Freeze Gate / Attention Drift Detect
+what is his best project 
+   base quote      project/twin/failure/2 :: Failure mode: The memory similarity floor does not separate right from wrong chats on short questions, and only the best chunk of each chat is used. 
+   now  list of 17 project/agent-shield/overview :: The site does not rank them. / Agent Shield / twin / AI RemixMate / AkashicTree / AI Health Journal / racket-vision / SpectraGuard / traderbot / Freez
+what is his favorite project 
+   base quote      project/twin/architecture :: Architecture: Chat page → converse hop (reply now, or start a job) → job loop: Gemini digest, Claude plan and draft, Codex critique, Claude revise and 
+   now  list of 17 project/agent-shield/overview :: The site does not rank them. / Agent Shield / twin / AI RemixMate / AkashicTree / AI Health Journal / racket-vision / SpectraGuard / traderbot / Freez
+tell me about his projects 
+   base prepared   experience/Easley Dunn Productions, Inc./overview :: Where has Aditya worked before? 
+   now  list of 17 project/agent-shield/overview :: Agent Shield / twin / AI RemixMate / AkashicTree / AI Health Journal / racket-vision / SpectraGuard / traderbot / Freeze Gate / Attention Drift Detect
+which projects use Python 
+   base quote      project/chatdb/tags :: Tags: Python, Flask, pandas, SQLAlchemy, pymongo, MySQL, MongoDB, Regex. Status: COURSEWORK. 
+   now  list of 12 project/agent-shield/tags :: Agent Shield / twin / AkashicTree / racket-vision / SpectraGuard / traderbot / Freeze Gate / Sourcewarden / profile-rag / ChatDB / taintgate / Persona
+which projects use Docker 
+   base quote      project/sourcewarden/evidence/7 :: Evidence: Ships as a single Docker image and degrades to a clear empty state instead of failing when the retrieval index isn't mounted 
+   now  list of 2  project/sourcewarden/tags :: Sourcewarden / profile-rag
+which projects use LangGraph 
+   base quote      project/ai-health-journal/evidence/8 :: Evidence: FastAPI service with a LangGraph agent that routes to retrieval, proposes writes and requires confirmation, with SSE streaming. Single tenan 
+   now  list of 2  project/ai-health-journal/tags :: AI Health Journal / Company Agents
+which projects use computer vision 
+   base quote      experience/SSN College of Engineering/overview :: Research Intern · Computer Vision & Object Detection at SSN College of Engineering (May 2021 – Jun 2021, Remote). First taste of computer vision: runn 
+   now  list of 1  project/racket-vision/tags :: racket-vision
+has he worked with medical data 
+   base quote      experience/Yashoda Hospitals/bullet/0 :: Performed exploratory data analysis (EDA) on confidential insurance document data 
+   now  no answer   :: 
+has he worked with patients data 
+   base quote      experience/Yashoda Hospitals/bullet/0 :: Performed exploratory data analysis (EDA) on confidential insurance document data 
+   now  no answer   :: 
+experience 
+   base quote      experience/USC — Viterbi School of Engineering/bullet/1 :: Fine tuned pretrained models in MLflow tracked experiments to pick the best model for each use case 
+   now  prepared   experience/Easley Dunn Productions, Inc./overview :: Where has Aditya worked before?
+239 questions, differ: 49

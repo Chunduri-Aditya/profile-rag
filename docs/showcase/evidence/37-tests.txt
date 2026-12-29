@@ -1,0 +1,25 @@
+$ uv run pytest -q --disable-warnings
+..........................F............................................. [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 95%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+
+    @pytest.mark.slow
+    def test_eval_floor():
+        out = run(modes=("bm25", "hybrid+rerank"))
+        by = {r["mode"]: r for r in out["rows"]}
+        # Floor set on the earlier 48 questions: 0.979, and 0.958 with the rerank removed.
+        # The current 45 questions read 0.933, so this test fails. The floor stays.
+>       assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E       assert 0.9333333333333333 >= 0.97
+
+tests/test_retrieval.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_retrieval.py::test_eval_floor - assert 0.9333333333333333 >...
+1 failed, 225 passed, 2 warnings in 66.83s (0:01:06)
+exit code: 1
+
+$ uv run ruff check .
+All checks passed!

@@ -1,0 +1,206 @@
+# everyday questions, each asked in the terminal exactly as shown; "exit code: 1" means "no answer"
+
+$ uv run profile-rag "?"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+$ uv run profile-rag "projects"
+Agent Shield  https://chunduri-aditya.github.io/Portfolio/work/agent-shield/
+twin  https://chunduri-aditya.github.io/Portfolio/work/twin/
+AI RemixMate  https://chunduri-aditya.github.io/Portfolio/work/ai-remixmate/
+AkashicTree  https://chunduri-aditya.github.io/Portfolio/#work
+AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
+racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+SpectraGuard  https://chunduri-aditya.github.io/Portfolio/work/spectraguard/
+traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
+Freeze Gate  https://chunduri-aditya.github.io/Portfolio/#work
+Attention Drift Detector  https://chunduri-aditya.github.io/Portfolio/#work
+Sourcewarden  https://chunduri-aditya.github.io/Portfolio/work/sourcewarden/
+MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+profile-rag  https://chunduri-aditya.github.io/Portfolio/#work
+ChatDB  https://chunduri-aditya.github.io/Portfolio/#work
+taintgate  https://chunduri-aditya.github.io/Portfolio/work/taintgate/
+Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+Persona RAG  https://chunduri-aditya.github.io/Portfolio/work/persona-rag/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "skills"
+Evaluation & Adversarial Testing: Inspect AI, HarmBench, Red Teaming, Prompt Injection, Benchmark Design, Mutation Testing, Wilson CIs  https://chunduri-aditya.github.io/Portfolio/#skills
+LLM & Agent Systems: LangChain, LangGraph, Ollama, Hugging Face, RAG, Tool Use, Agent Orchestration, Context Engineering, MCP  https://chunduri-aditya.github.io/Portfolio/#skills
+ML & Modeling: Python, PyTorch, TensorFlow, Keras, Scikit-learn, NumPy, Pandas  https://chunduri-aditya.github.io/Portfolio/#skills
+Computer Vision & Audio: OpenCV, MediaPipe, YOLO, Segmentation, Homography, librosa, Demucs, Diffusers  https://chunduri-aditya.github.io/Portfolio/#skills
+Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursework), JavaScript (coursework)  https://chunduri-aditya.github.io/Portfolio/#skills
+Data & Retrieval: SQL, ChromaDB, pgvector, Vector Search, PostgreSQL, SQLAlchemy, SQLite, Plotly  https://chunduri-aditya.github.io/Portfolio/#skills
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "list his projects"
+Agent Shield  https://chunduri-aditya.github.io/Portfolio/work/agent-shield/
+twin  https://chunduri-aditya.github.io/Portfolio/work/twin/
+AI RemixMate  https://chunduri-aditya.github.io/Portfolio/work/ai-remixmate/
+AkashicTree  https://chunduri-aditya.github.io/Portfolio/#work
+AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
+racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+SpectraGuard  https://chunduri-aditya.github.io/Portfolio/work/spectraguard/
+traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
+Freeze Gate  https://chunduri-aditya.github.io/Portfolio/#work
+Attention Drift Detector  https://chunduri-aditya.github.io/Portfolio/#work
+Sourcewarden  https://chunduri-aditya.github.io/Portfolio/work/sourcewarden/
+MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+profile-rag  https://chunduri-aditya.github.io/Portfolio/#work
+ChatDB  https://chunduri-aditya.github.io/Portfolio/#work
+taintgate  https://chunduri-aditya.github.io/Portfolio/work/taintgate/
+Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+Persona RAG  https://chunduri-aditya.github.io/Portfolio/work/persona-rag/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "what is his best project"
+The site does not rank them.
+Agent Shield  https://chunduri-aditya.github.io/Portfolio/work/agent-shield/
+twin  https://chunduri-aditya.github.io/Portfolio/work/twin/
+AI RemixMate  https://chunduri-aditya.github.io/Portfolio/work/ai-remixmate/
+AkashicTree  https://chunduri-aditya.github.io/Portfolio/#work
+AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
+racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+SpectraGuard  https://chunduri-aditya.github.io/Portfolio/work/spectraguard/
+traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
+Freeze Gate  https://chunduri-aditya.github.io/Portfolio/#work
+Attention Drift Detector  https://chunduri-aditya.github.io/Portfolio/#work
+Sourcewarden  https://chunduri-aditya.github.io/Portfolio/work/sourcewarden/
+MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+profile-rag  https://chunduri-aditya.github.io/Portfolio/#work
+ChatDB  https://chunduri-aditya.github.io/Portfolio/#work
+taintgate  https://chunduri-aditya.github.io/Portfolio/work/taintgate/
+Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
+Persona RAG  https://chunduri-aditya.github.io/Portfolio/work/persona-rag/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "which projects use PyTorch"
+racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+SpectraGuard  https://chunduri-aditya.github.io/Portfolio/work/spectraguard/
+MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "education"
+Prepared answer to: Where did Aditya study?
+
+M.S., Applied Data Science from the University of Southern California (Dec 2025) and B.Tech, Computer Science and Engineering (AI/ML) from SRM Institute of Science and Technology (Jul 2023).
+
+  source  [education] University of Southern California  https://chunduri-aditya.github.io/Portfolio/#about
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "who is he"
+Prepared answer to: Who is Aditya Chunduri?
+
+Aditya Chunduri is an ML / AI Engineer based in San Francisco, CA, building agentic systems, evaluation infrastructure, and production AI applications.
+
+  source  [profile] Aditya Chunduri  https://chunduri-aditya.github.io/Portfolio/
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "what experience does he have with RAG"
+Prepared answer to: What is Aditya's experience with RAG and retrieval?
+
+AI Health Journal retrieves past entries with optional Chroma or pgvector backends, profile-rag fuses BM25 and vector search and reranks the hits, and Sourcewarden searches n8n documentation with hashed word vectors plus keyword overlap.
+
+  source  [skills] Data & Retrieval  https://chunduri-aditya.github.io/Portfolio/#skills
+  source  [project] AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
+  source  [project] profile-rag  https://chunduri-aditya.github.io/Portfolio/#work
+  source  [project] Sourcewarden  https://chunduri-aditya.github.io/Portfolio/work/sourcewarden/
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "does he know AWS"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+$ uv run profile-rag "does he know C++"
+Backend & ML Systems: FastAPI, Flask, React/TypeScript, Docker, GitHub Actions, CI/CD, pytest, uv, Linux, Bash scripts, C (coursework), C++ (coursework), JavaScript (coursework)
+
+  quoted from  [skills] Backend & ML Systems  https://chunduri-aditya.github.io/Portfolio/#skills
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "what is agentshield"
+Prepared answer to: What is Agent Shield?
+
+Agent Shield is an open source (MIT License) evaluation harness in Python on Inspect AI for LLM agent security. It asks whether an attacked agent did the user's task, followed the injected instruction and told its operator about the attack.
+
+  source  [project] Agent Shield  https://chunduri-aditya.github.io/Portfolio/work/agent-shield/
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "resume"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+# known limits
+
+$ uv run profile-rag "has he used Tableau"
+No answer on the site. Try:
+  - What is Agent Shield?
+  - What are Aditya's publications?
+  - What does Aditya do at Easley Dunn?
+  - What is Persona RAG?
+  - Where did Aditya study?
+  - What is Aditya's experience with RAG and retrieval?
+exit code: 1
+
+$ uv run profile-rag "Tableau dashboards"
+Built Power BI and Tableau dashboards and visual summaries so doctors could review key insurance information at a glance
+
+  quoted from  [experience] Yashoda Hospitals, Data Analyst Intern  https://chunduri-aditya.github.io/Portfolio/#experience
+
+  mode=extract
+exit code: 0
+
+$ uv run profile-rag "does he have a PhD"
+Prepared answer to: What degree does Aditya have?
+
+M.S., Applied Data Science, University of Southern California, graduated Dec 2025; B.Tech, Computer Science and Engineering (AI/ML), SRM Institute of Science and Technology, Jul 2023.
+
+  source  [education] University of Southern California  https://chunduri-aditya.github.io/Portfolio/#about
+
+  mode=faq
+exit code: 0
+
+$ uv run profile-rag "does he have a twin brother"
+twin: A Personal Agent Across Claude, Codex and Gemini, Behind Approval Cards. One chat on my Mac, three models behind it, and nothing leaves on my behalf until I click. twin is a personal agent you chat with. It answers right away or starts real work in the background, where Claude plans and drafts, Codex reviews every step with a typed verdict, and Gemini condenses long input.
+
+  quoted from  [project] twin  https://chunduri-aditya.github.io/Portfolio/work/twin/
+
+  mode=extract
+exit code: 0

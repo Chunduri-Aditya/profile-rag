@@ -1,0 +1,17 @@
+# every question in eval/questions.jsonl and eval/holdout.jsonl through the live answer path;
+# a search answer counts as quoted when each of its sentences is in the stored text of its first source
+$ uv run python quote_check.py
+#   import json
+#   from collections import Counter
+#   from profile_rag.retrieve import _SENT, answer
+#   from profile_rag.config import CORPUS
+#   stored={r["id"]:r["text"] for r in map(json.loads,open(CORPUS))}
+#   qs=[json.loads(x)["q"] for f in ("questions","holdout") for x in open(f"eval/{f}.jsonl")]
+#   modes=Counter(); quoted=longest=0
+#   for q in qs:
+#       a=answer(q); modes[a["mode"]]+=1
+#       if a["mode"]=="extract":
+#           src=stored[a["sources"][0]["id"]]
+#           quoted+=all(s.strip() in src for s in _SENT.split(a["answer"])); longest=max(longest,len(a["answer"]))
+#   print(len(qs),"questions;",dict(modes),"; search answers made only of sentences copied from their first source:",quoted,"of",modes["extract"],"; longest",longest,"characters")
+61 questions; {'faq': 18, 'extract': 43} ; search answers made only of sentences copied from their first source: 43 of 43 ; longest 465 characters
