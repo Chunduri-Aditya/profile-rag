@@ -1,4 +1,4 @@
-{"q": "how many tests does Agent Shield have", "must_say": "1,478 tests"}
+{"q": "how many tests does Agent Shield have", "must_say": "2,963"}
 {"q": "when did he work at Yashoda Hospitals", "must_say": "Nov 2022"}
 {"q": "what did he automate at RB Associates", "must_say": "reconciliation"}
 {"q": "what datasets did he use at USC", "must_say": "FIVES"}
@@ -7,18 +7,17 @@
 {"q": "which datasets does MetaLearnML benchmark on", "must_say": "15 OpenML datasets"}
 {"q": "what F1 score does racket-vision reach", "must_say": "0.793"}
 {"q": "when does SpectraGuard say inconclusive", "must_say": "below the floor"}
-{"q": "how many hook decisions did taintgate log", "must_say": "66,156"}
+{"q": "how many hook decisions did taintgate log", "must_say": "90,284"}
 {"q": "why does taintgate key on prompt_id and not session_id", "must_say": "scopes to a single turn"}
 {"q": "which databases can ChatDB query", "must_say": "MySQL and MongoDB"}
-{"q": "is AI RemixMate deployed anywhere", "must_say": "never deployed"}
+{"q": "is AI RemixMate deployed anywhere", "must_say": "Never deployed"}
 {"q": "how big is the Sourcewarden retrieval index", "must_say": "2,256"}
 {"q": "how long does a Sourcewarden authorization last", "must_say": "15 minutes"}
 {"q": "how does AkashicTree make the narration", "must_say": "Edge TTS"}
 {"q": "does the Attention Drift Detector save video", "must_say": "not video"}
 {"q": "which model did Freeze Gate test", "must_say": "Llama 3.1 8B"}
-{"q": "how many chunks reach the model per turn in Persona RAG", "must_say": "Five chunks"}
 {"q": "how long can a question to profile-rag be", "must_say": "500 characters"}
-{"q": "what was the wind power paper about", "must_say": "Digital Twin"}
+{"q": "what was the wind power paper about", "must_say": "power output of a wind turbine"}
 {"q": "what is the DOI of the wind power paper", "must_say": "10.22214/ijraset.2023.52452"}
 {"q": "how sensitive is the crisis screen of the AI Health Journal", "must_say": "27 of 27"}
 {"q": "what does twin need before it changes a document", "must_say": "approval card"}

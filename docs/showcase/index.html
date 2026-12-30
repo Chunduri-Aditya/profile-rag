@@ -105,8 +105,8 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
 <p>This is one real run. The command first prepares the text for searching, then asks six questions.</p>
 <pre class="cmd">$ ./scripts/demo.sh</pre>
 <figure>
-<pre>indexed 453 chunks</pre>
-<figcaption>It read the site's text and cut it into 453 short passages.</figcaption>
+<pre>indexed 528 chunks</pre>
+<figcaption>It read the site's text and cut it into 528 short passages.</figcaption>
 </figure>
 <figure>
 <pre>=== has he used PyTorch
@@ -156,7 +156,7 @@ Decision: Split by whole video, not by frame. Neighbouring frames are near copie
 <figure>
 <pre>=== did the meta-learner actually speed up AutoML
 
-MetaLearnML: Meta-Learned AutoML Ranking, Measured Against Its Baselines. I built an AutoML ranker, then the benchmark that proved it does not save time, and I kept that result. MetaLearnML is a tabular AutoML engine that ranks preprocessing by model candidates with a meta learner trained on past runs, next to a benchmark over 15 datasets built to measure whether that learned ranking actually beats proxy and random baselines.
+MetaLearnML: Meta-Learned AutoML Ranking, Measured Against Its Baselines. I built an AutoML ranker, then a benchmark that did not show it saves evaluations, and I kept that result. MetaLearnML is a tabular AutoML engine that ranks preprocessing by model candidates with a meta learner trained on past runs, next to a benchmark over 15 datasets built to measure whether that learned ranking actually beats proxy and random baselines.
 
   quoted from  [project] MetaLearnML  https://chunduri-aditya.github.io/Portfolio/work/metalearnml/
 
@@ -176,7 +176,7 @@ No answer on the site. Try:
 <figcaption>The site says nothing about baking. The program says so and offers questions it can answer, instead of guessing.</figcaption>
 </figure>
 <p>A page marked <code>source</code> or <code>quoted from</code> is where the answer comes from. A search can add other pages that matched, marked <code>see also</code>. The last line, after <code>mode=</code>, is a note for programmers. It says whether the answer was prepared or copied.</p>
-<p>The full output is in <a href="evidence/53-demo.txt">evidence/53-demo.txt</a>.</p>
+<p>The full output is in <a href="evidence/61-demo.txt">evidence/61-demo.txt</a>.</p>
 <p>Three more everyday questions, asked one at a time:</p>
 <figure>
 <pre>$ uv run profile-rag "list his projects"
@@ -186,6 +186,7 @@ AI RemixMate  https://chunduri-aditya.github.io/Portfolio/work/ai-remixmate/
 AkashicTree  https://chunduri-aditya.github.io/Portfolio/#work
 AI Health Journal  https://chunduri-aditya.github.io/Portfolio/work/ai-health-journal/
 racket-vision  https://chunduri-aditya.github.io/Portfolio/work/racket-vision/
+blackbox_lab  https://chunduri-aditya.github.io/Portfolio/work/blackbox-lab/
 SpectraGuard  https://chunduri-aditya.github.io/Portfolio/work/spectraguard/
 traderbot  https://chunduri-aditya.github.io/Portfolio/work/traderbot/
 Freeze Gate  https://chunduri-aditya.github.io/Portfolio/#work
@@ -199,7 +200,7 @@ Company Agents  https://chunduri-aditya.github.io/Portfolio/work/company-agents/
 Persona RAG  https://chunduri-aditya.github.io/Portfolio/work/persona-rag/
 
   mode=extract</pre>
-<figcaption>All 17 projects, in the site's own order. Five of them share one link, to the project section of the site.</figcaption>
+<figcaption>All 18 projects, in the site's own order. Five of them share one link, to the project section of the site.</figcaption>
 </figure>
 <figure>
 <pre>$ uv run profile-rag "what experience does he have with RAG"
@@ -226,7 +227,7 @@ No answer on the site. Try:
   - What is Aditya's experience with RAG and retrieval?</pre>
 <figcaption>AWS is Amazon's cloud service. No skills list names it, so there is no answer.</figcaption>
 </figure>
-<p>More of these, with the exact output, are in <a href="evidence/54-everyday-questions.txt">evidence/54-everyday-questions.txt</a>. The same question can be asked in many ways: <a href="evidence/42-wordings-before-after.txt">evidence/42-wordings-before-after.txt</a> shows 62 wordings with today's answers and those of two older versions.</p>
+<p>More of these, with the exact output, are in <a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>. The same question can be asked in many ways: <a href="evidence/42-wordings-before-after.txt">evidence/42-wordings-before-after.txt</a> shows 62 wordings with the answers of 27 December 2026, on the older copy of the site text, and those of two older versions.</p>
 
 <h2>How well it works</h2>
 <p>Saying no at the right time matters most when the subject is a person. The first three rows test that from both sides. The last two rate the search.</p>
@@ -236,15 +237,15 @@ No answer on the site. Try:
 <tbody>
 <tr><td>Questions the site cannot answer, such as "did Aditya work at Google", that got an answer anyway.</td><td>3 of 111</td><td>0</td></tr>
 <tr><td>"Does he know X", for skills that no skills list and no project label names, such as AWS, that got an answer anyway.</td><td>0 of 22</td><td>0</td></tr>
-<tr><td>"Does he know X", for every skill the site lists, where the answer names that skill.</td><td>52 of 52</td><td>52</td></tr>
-<tr><td>Test questions where the search put a right passage first.</td><td>37 of 45</td><td>45</td></tr>
-<tr><td>Test questions where a right passage was among the first three.</td><td>42 of 45</td><td>45</td></tr>
+<tr><td>"Does he know X", for every skill the site lists, where the answer names that skill.</td><td>50 of 50</td><td>50</td></tr>
+<tr><td>Test questions where the search put a right passage first.</td><td>30 of 43</td><td>43</td></tr>
+<tr><td>Test questions where a right passage was among the first three.</td><td>37 of 43</td><td>43</td></tr>
 </tbody>
 </table>
 </div>
-<p>The skill questions are looked up in the lists and not searched, so those two rows show that the lookup works, not that the search is good. Most of the 111 questions were also used to choose the settings, so new questions may do a little worse. The output is in <a href="evidence/55-eval.txt">evidence/55-eval.txt</a>. Eleven other ways to ask about a skill, such as "has he ever used X" and "X experience", give the same 0 of 22 and 52 of 52 (<a href="evidence/57-skill-questions.txt">evidence/57-skill-questions.txt</a>).</p>
-<p>Another check tested the promise that search answers are copied, not written. Out of 61 test questions, 43 were answered by search, and all 43 answers were made only of sentences found in their source. In four list answers, every line is copied too, except one fixed sentence for "best project": "The site does not rank them." (<a href="evidence/56-quote-check.txt">evidence/56-quote-check.txt</a>).</p>
-<p>It is quick on a laptop: about 0.2 seconds for a typical search, and far less for a prepared answer (<a href="evidence/59-speed.txt">evidence/59-speed.txt</a>). The speed of the deployed copy was not measured this time.</p>
+<p>The skill questions are looked up in the lists and not searched, so those two rows show that the lookup works, not that the search is good. Most of the 111 questions were also used to choose the settings, so new questions may do a little worse. The output is in <a href="evidence/63-eval.txt">evidence/63-eval.txt</a>. Eleven other ways to ask about a skill, such as "has he ever used X" and "X experience", give the same 0 of 22 and 50 of 50, and tests check that on the present copy of the site text. The saved output of that check is from the older copy, which listed 52 skills (<a href="evidence/57-skill-questions.txt">evidence/57-skill-questions.txt</a>).</p>
+<p>Another check, run on 27 December 2026 on the older copy of the site text, tested the promise that search answers are copied, not written. Out of 61 test questions, 43 were answered by search, and all 43 answers were made only of sentences found in their source. In four list answers, every line is copied too, except one fixed sentence for "best project": "The site does not rank them." (<a href="evidence/56-quote-check.txt">evidence/56-quote-check.txt</a>).</p>
+<p>It is quick on a laptop: about 0.2 seconds for a typical search, and far less for a prepared answer, measured on 27 December 2026 (<a href="evidence/59-speed.txt">evidence/59-speed.txt</a>). The speed of the deployed copy was not measured this time.</p>
 
 <h2>How it helps you</h2>
 <ul>
@@ -255,25 +256,25 @@ No answer on the site. Try:
 
 <h2>What it does not do yet</h2>
 <ul>
-<li><strong>It sometimes picks the wrong passage.</strong> The answer is copied from the passage it puts first, and that is a right one for 82% of the test questions. A right one is among the first three for 93%. The project's goal for the first three is 97%. One of its 384 automatic tests fails for this reason, and it is left failing instead of lowering the goal (<a href="evidence/60-tests.txt">evidence/60-tests.txt</a>).</li>
-<li><strong>It can quote a fact that sits next to the right one.</strong> Asked "what F1 score does racket-vision reach", it gives the score of the program that racket-vision was compared with. In an extra check, 21 of 25 answers contained the expected words. An AI agent wrote those 25 questions after the program, so that is not an independent score (<a href="evidence/55-eval.txt">evidence/55-eval.txt</a>).</li>
-<li><strong>That 82% and 93% score skips the prepared answers.</strong> It rates the search alone. All test questions were written for the project, not collected from real visitors.</li>
-<li><strong>It can answer a nearby question instead of saying no.</strong> Asked "does he have a PhD", it lists the two degrees he has and does not say no. The line "Prepared answer to: What degree does Aditya have?" shows what happened. Asked "does he have a twin brother", it describes his project called twin (<a href="evidence/54-everyday-questions.txt">evidence/54-everyday-questions.txt</a>).</li>
-<li><strong>Ask for only some of his projects, and it can quote an unrelated line.</strong> The program knows a fixed set of words for list questions. "What projects is he currently working on" and "what projects has he shipped" have a word outside that set, and the whole list would be a wrong answer. So they go to the search, which quotes a line that does not answer them (<a href="evidence/42-wordings-before-after.txt">evidence/42-wordings-before-after.txt</a>).</li>
-<li><strong>It can say "No answer" when the site does cover the question.</strong> "Has he used Tableau" finds nothing, because Tableau is named only in the text of a job, and that way of asking looks only at skills lists and project labels. "Has he worked with medical data" finds nothing for the same reason (<a href="evidence/final-check1-tests.txt">evidence/final-check1-tests.txt</a>). "Has he ever used Tableau" and "Tableau experience" do find the job. "Healthcare experience" finds nothing, because the site says "hospital" and "medical" but never "healthcare". "Software engineering experience" finds nothing for the same reason: the site never uses that phrase (<a href="evidence/58-experience-questions.txt">evidence/58-experience-questions.txt</a>). "Does he know AI" finds nothing either, because no list or label has just that name. The same goes for "does he know Llama", because the label says "Llama 3.1 8B". That is the price of not quoting unrelated lines (<a href="evidence/54-everyday-questions.txt">evidence/54-everyday-questions.txt</a>).</li>
-<li><strong>Some short questions about his jobs miss.</strong> "Work experience" and "job" get his work history. But "work history", "last job" and "current role" quote an unrelated line from one of his projects, and "previous jobs" gets no answer (<a href="evidence/final-check1-tests.txt">evidence/final-check1-tests.txt</a>).</li>
-<li><strong>A tool name alone can get an unrelated quote.</strong> "Does he know AWS" and "AWS experience" get no answer, as they should. The single word "AWS" goes to the search, which quotes a line about an AWS key in one of his projects. Of 22 tools the site does not list, that happens for two, AWS and Go (<a href="evidence/57-skill-questions.txt">evidence/57-skill-questions.txt</a>).</li>
-<li><strong>Four prepared answers say something the stored copy of the site does not.</strong> These are the MIT license of Agent Shield, his second research preprint, the number of actions Sourcewarden is designed to block and the 30 minute limit in taintgate. So the links under those answers may not show these four facts. A test lists them, so they are not forgotten.</li>
+<li><strong>It sometimes picks the wrong passage.</strong> The answer is copied from the passage it puts first, and that is a right one for 70% of the test questions. A right one is among the first three for 86%. The project's goal for the first three is 97%. Both numbers fell when the copy of the site text was refreshed on 30 December 2026: before, they were 82% and 93%. Four of its 384 automatic tests fail for this reason, and they are left failing instead of lowering the goals (<a href="evidence/64-tests.txt">evidence/64-tests.txt</a>).</li>
+<li><strong>It can quote a fact that sits next to the right one.</strong> Asked "what F1 score does racket-vision reach", it gives the score of the program that racket-vision was compared with. In an extra check, 20 of 24 answers contained the expected words. An AI agent wrote those 24 questions after the program, so that is not an independent score (<a href="evidence/63-eval.txt">evidence/63-eval.txt</a>).</li>
+<li><strong>That 70% and 86% score skips the prepared answers.</strong> It rates the search alone. All test questions were written for the project, not collected from real visitors.</li>
+<li><strong>It can answer a nearby question instead of saying no.</strong> Asked "does he have a PhD", it lists the two degrees he has and does not say no. The line "Prepared answer to: What degree does Aditya have?" shows what happened. Asked "does he have a twin brother", it describes his project called twin (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>).</li>
+<li><strong>Ask for only some of his projects, and it can quote an unrelated line.</strong> The program knows a fixed set of words for list questions. "What projects is he currently working on" and "what projects has he shipped" have a word outside that set, and the whole list would be a wrong answer. So they go to the search, which quotes a line that does not answer them (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a> for the first; <a href="evidence/42-wordings-before-after.txt">evidence/42-wordings-before-after.txt</a> for both, on the older copy of the site text).</li>
+<li><strong>It can say "No answer" when the site does cover the question.</strong> "Has he used Tableau" finds nothing, because Tableau is named only in the text of a job, and that way of asking looks only at skills lists and project labels. "Has he worked with medical data" finds nothing for the same reason (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>). "Has he ever used Tableau" and "Tableau experience" do find the job. "Healthcare experience" finds nothing, because the site says "hospital" and "medical" but never "healthcare". "Software engineering experience" finds nothing for the same reason: the site never uses that phrase (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>). "Does he know AI" finds nothing either, because no list or label has just that name. The same goes for "does he know Llama", because the label says "Llama 3.1 8B". That is the price of not quoting unrelated lines (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>).</li>
+<li><strong>Some short questions about his jobs miss.</strong> "Work experience" and "job" get his work history. But "work history", "last job", "current role" and "previous jobs" quote an unrelated line from one of his projects (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>).</li>
+<li><strong>A tool name alone can get an unrelated quote.</strong> "Does he know AWS" and "AWS experience" get no answer, as they should. The single word "AWS" goes to the search, which quotes a line about an AWS key in one of his projects (<a href="evidence/62-everyday-questions.txt">evidence/62-everyday-questions.txt</a>). On the older copy of the site text, that happened for two of the 22 tools the site does not list, AWS and Go (<a href="evidence/57-skill-questions.txt">evidence/57-skill-questions.txt</a>).</li>
+<li><strong>Three prepared answers say something the passages they link to do not.</strong> These are the MIT license of Agent Shield, his second research preprint, and the word "AI" in "AI coding agent" for taintgate. So the links under those answers may not show these three facts. A test lists them, so they are not forgotten.</li>
 <li><strong>It does not correct typing mistakes,</strong> and it understands English only. It knows a few other spellings of project names, such as "agentshield".</li>
 <li><strong>Quotes can read stiffly.</strong> Some begin with a label that is stored in front of the text, such as "Decision:" or "Tradeoff:".</li>
-<li><strong>It knows only a copy of the site.</strong> The copy is updated by hand, so it can fall behind. Today it lacks that second preprint, and it describes this very tool with an old score and an old number of tests.</li>
+<li><strong>It knows only a copy of the site.</strong> The copy is updated by hand, so it can fall behind. It was last refreshed on 30 December 2026. It still lacks that second preprint, and it describes this very tool with the score of an older version.</li>
 </ul>
 
 <h2>What is left to do</h2>
 <p>These steps need a decision by the owner, an account, or a normal terminal. This page was made without opening a network port or a browser.</p>
 <ol>
-<li><strong>Read what is shown word for word</strong> before it goes live: the prepared answers in <code>faq.yaml</code> (three are new: where he has worked, PyTorch, and vector databases), the extra phrasings listed under <code>also</code>, and the sentence "The site does not rank them.", which now also appears for words such as "main", "recent" or "most impressive".</li>
-<li><strong>Decide on the answer key.</strong> The search still misses three test questions. For two of them it finds a passage that states the right answer, but the test's answer key does not list that passage. Accepting both would bring the score to 98%, above the goal, and the failing test would pass (<a href="evidence/15-answer-key-question.txt">evidence/15-answer-key-question.txt</a>).</li>
+<li><strong>Read what is shown word for word</strong> before it goes live: the prepared answers in <code>faq.yaml</code> (three are new: where he has worked, PyTorch, and vector databases; seven were rewritten on 30 December 2026 from the refreshed site text: Easley Dunn, Persona RAG, who he is, AI RemixMate, AI Health Journal, MetaLearnML and Sourcewarden), the extra phrasings listed under <code>also</code>, and the sentence "The site does not rank them.", which now also appears for words such as "main", "recent" or "most impressive".</li>
+<li><strong>Decide on the answer key.</strong> The search misses six of the 43 test questions. Two of them still call the project Persona RAG by its old name, "twin", which is now the name of another project on the site, so the search looks there. Two more get their prepared answer when a visitor asks, which this score skips. Renaming questions or accepting other passages changes the answer key, so that is left for a decision (<a href="evidence/63-eval.txt">evidence/63-eval.txt</a>; the earlier note, for the older copy of the site text: <a href="evidence/15-answer-key-question.txt">evidence/15-answer-key-question.txt</a>).</li>
 <li><strong>Decide about tools named only in job texts,</strong> such as Tableau. "Has he used Tableau" gets no answer, while "has he ever used Tableau" quotes the job. Adding such tools to the skills list on the site would make both work.</li>
 <li><strong>Update the site's text, then refresh the copy here.</strong> The site's entry about this tool needs the current score and test count. After that, rebuild and rerun the tests.</li>
 <li><strong>Check what was not checked here:</strong> the web page and service on a real port, the Docker build, the first download of the two search models, and this page in a browser and on a phone.
@@ -304,7 +305,7 @@ cd profile-rag</pre></li>
 <p>The page has a box for your question and six example questions to click. Under the box you see the answer, the prepared question it belongs to, and the links. The page loads nothing from other websites.</p>
 <p>Nobody has looked at it on a screen yet. Its code was only run against a stand-in for a browser (<a href="evidence/24-web-page-check.txt">evidence/24-web-page-check.txt</a>).</p>
 
-<footer>Every result on this page comes from a file in <a href="evidence/">evidence/</a>, saved from commands run on 26 and 27 December 2026.</footer>
+<footer>Every result on this page comes from a file in <a href="evidence/">evidence/</a>, saved from commands run on 26, 27 and 30 December 2026. The files 61 to 64 are from 30 December, after the copy of the site text was refreshed. The older files show the copy as it was before.</footer>
 </main>
 </body>
 </html>

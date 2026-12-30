@@ -261,8 +261,13 @@ def _passages() -> list[TextNode]:
 
 
 def _tags(text: str) -> list[str]:
-    """ "Tags: Python, OWASP / MITRE ATLAS. Status: SHIPPED." -> python, owasp, mitre atlas."""
-    return re.split(", | / ", text.removeprefix("Tags: ").split(". Status: ")[0].lower())
+    """ "Tags: Python, OWASP / MITRE ATLAS." -> python, owasp, mitre atlas.
+
+    Exports before 2026-12-24 ended with ". Status: SHIPPED."; without it the last tag kept the
+    full stop, so "does he know Local-First" found no project.
+    """
+    tags = text.removeprefix("Tags: ").split(". Status: ")[0].rstrip(". ")
+    return re.split(", | / ", tags.lower())
 
 
 # A bare word has too little meaning for the search: "background" found a project. "What does he

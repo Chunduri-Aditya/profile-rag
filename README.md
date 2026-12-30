@@ -22,9 +22,9 @@ Demo page with real output: [docs/showcase/index.html](docs/showcase/index.html)
 
 **How:** exact lookups for lists and "does he know X", stored answers for common questions, and for the rest BM25 and vector search fused by reciprocal rank, then a cross encoder reranker, on CPU.
 
-**Result:** on 45 self written questions, a right passage is in the top three for 42. That is a recall@3 of 0.933 (recall@3 is how often a right passage is among the first three). It is under my floor of 0.97, so one test fails. I kept the floor. An earlier set of 48 questions scored 0.979. That older score comes from my earlier notes and is not reproduced in this repo.
+**Result:** on 43 self written questions, a right passage is in the top three for 37. That is a recall@3 of 0.860 (recall@3 is how often a right passage is among the first three). It is under my floor of 0.97, so that test fails, and three more tests fail since the copy of the site text was refreshed on 2026-12-30 (see "Check"). I kept the floor. On the site text of 2026-11-20 the score was 0.933 (42 of 45 questions). An earlier set of 48 questions scored 0.979. That older score comes from my earlier notes and is not reproduced in this repo.
 
-**State:** deployed on Render, with a cold start delay. It answers from an exported copy of the site text, which can be older than the site.
+**State:** deployed on Render, with a cold start delay. It answers from an exported copy of the site text, which can be older than the site. The copy in this repo was exported on 2026-12-30 and has 528 passages; the deployed service has it only after the next deploy.
 
 ```bash
 uv sync
@@ -66,10 +66,9 @@ A question goes through these steps in order and stops at the first one that set
 Steps 2, 4 and 6 read the whole question and know a fixed set of words. A question with another word goes on
 to steps 5 and 7, so "what projects is he currently working on" gets one unrelated passage. So does "AWS"
 alone, because nothing marks it as a skill
-([54-everyday-questions.txt](docs/showcase/evidence/54-everyday-questions.txt)). "Work history", "last job" and
-"current role" also get an unrelated passage
-([final-check1-tests.txt](docs/showcase/evidence/final-check1-tests.txt)). 62 wordings with
-the answers of three versions, eight of them not good yet:
+([62-everyday-questions.txt](docs/showcase/evidence/62-everyday-questions.txt)). "Work history", "last job",
+"current role" and "previous jobs" also get an unrelated passage (the same file). 62 wordings with
+the answers of three versions on the site text of 2026-11-20, eight of them not good then:
 [42-wordings-before-after.txt](docs/showcase/evidence/42-wordings-before-after.txt).
 
 The corpus is the portfolio's own `content.ts`, exported as fact sized chunks by
@@ -115,31 +114,41 @@ uv run python -m profile_rag.ask --mode dense "retinal segmentation"   # raw vec
 ## Check
 
 ```bash
-uv run pytest                               # builds the index first; the recall floor test fails today, see below
+uv run pytest                               # builds the index first; four tests fail today, see below
 uv run python -m profile_rag.eval           # recall@1/3 and MRR per mode, false answers, listed and unlisted skills
 uv run python scripts/bench.py              # start and answer times on this computer
 ```
 
-The eval bank in `eval/questions.jsonl` holds 45 self written questions. `tests/test_retrieval.py`
-sets a recall@3 floor of 0.97 for hybrid search plus rerank. The current score is 0.933 (42 of 45),
-so `test_eval_floor` fails. The other 383 tests pass. The floor stays where it is. The bank is relabelled
-when the site text changes. The scores rate the search, not the text of the answers.
+The eval bank in `eval/questions.jsonl` holds 43 self written questions. `tests/test_retrieval.py`
+sets a recall@3 floor of 0.97 for hybrid search plus rerank. The current score is 0.860 (37 of 43),
+so `test_eval_floor` fails. Three more tests fail since the copy of the site text was refreshed on
+2026-12-30. Of the 16 held out questions, 13 get a right passage first, under their floor of 14
+(`test_holdout_top_answer_floor`). "How many tests does traderbot have" quotes a passage about deny and
+allow tests, not the one with the count (`test_reranker_sees_which_project_a_chunk_belongs_to`). "How does
+twin handle privacy of transcripts" gets no answer (`test_transcript_privacy_question_is_answered`). The
+other 380 tests pass. The floors and the expectations stay where they are. The bank is relabelled
+when the site text changes: on 2026-12-30 the passage ids were moved to where their text now stands, and two
+questions were retired because the site no longer states their answer. The scores rate the search, not the
+text of the answers ([63-eval.txt](docs/showcase/evidence/63-eval.txt),
+[64-tests.txt](docs/showcase/evidence/64-tests.txt)).
 
 Three more checks run the whole answer path. Of the 111 questions in `eval/unanswerable.jsonl`, which the
-site cannot answer, 3 get an answer. Asked "does he know X" for each of the 52 skills the site lists,
-the answer names all 52. Asked the same for the 22 skills in `eval/unlisted_skills.jsonl`, which no skills
-list or project tag names, it answers none. Eleven other ways to ask give the same two counts
-([57-skill-questions.txt](docs/showcase/evidence/57-skill-questions.txt)). These are exact lookups, so they show
-that the lookup works, not that the search got better. The same file shows that the 53 names only a project tag
-has get an answer in all twelve forms. The answer floor was chosen with most of the 111 questions in view.
+site cannot answer, 3 get an answer. Asked "does he know X" for each of the 50 skills the site lists,
+the answer names all 50. Asked the same for the 22 skills in `eval/unlisted_skills.jsonl`, which no skills
+list or project tag names, it answers none. Eleven other ways to ask give the same two counts, and the 57
+names only a project tag has get an answer in all twelve forms. Tests check both on the present site text;
+[57-skill-questions.txt](docs/showcase/evidence/57-skill-questions.txt) shows the output on the text of
+2026-11-20, which had 52 skills and 53 such names. These are exact lookups, so they show
+that the lookup works, not that the search got better. The answer floor was chosen with most of the 111 questions in view.
 
-One more check rates the text shown. Each of the 25 questions in `eval/answers.jsonl` names words the answer must
-contain, copied from the corpus, and 21 answers do. These questions were written after the code, so this is not
+One more check rates the text shown. Each of the 24 questions in `eval/answers.jsonl` names words the answer must
+contain, copied from the corpus, and 20 answers do. These questions were written after the code, so this is not
 an independent score. Of the four misses, two say the right thing in other words. The other two quote a nearby
 fact: "what F1 score does racket-vision reach" gets the score of the baseline it was compared with.
 
 `.github/workflows/tests.yml` runs ruff and all tests except the recall floor on every push. The floor test runs
 in its own step, "recall floor (known failing)", so its result stays visible without failing the run. The
+three tests that fail since 2026-12-30 are in the main step, so that step fails until they are settled. The
 workflow has not run yet; it starts with the first push. `tests/test_showcase.py` fails when the demo page or
 the counts in this file stop matching the saved output and the data files.
 
@@ -172,16 +181,19 @@ These steps need a decision, an account, or a normal terminal:
 
 1. **Read what is shown word for word before it goes live:** the prepared answers in `faq.yaml` (three are new:
    where he has worked, PyTorch, vector databases), the extra phrasings under `also`, and the sentence
-   "The site does not rank them." (shown for words such as "best", "main", "recent" or "most impressive"). Four answers state something the stored site text does not (the MIT License of
-   Agent Shield, the second preprint, the seven actions of Sourcewarden, the 30 minutes of taintgate). They are
+   "The site does not rank them." (shown for words such as "best", "main", "recent" or "most impressive"). Seven
+   prepared answers were rewritten on 2026-12-30 from the refreshed site text, so read these first: Easley Dunn,
+   Persona RAG, who he is, AI RemixMate, AI Health Journal, MetaLearnML and Sourcewarden. Three answers state
+   something the passages they link to do not (the MIT License of Agent Shield, the second preprint, and "AI" in
+   "AI coding agent" for taintgate). They are
    listed in `NOT_IN_THE_SOURCES` in `tests/test_retrieval.py`. Add them to the site text or change the answers.
-2. **Decide on the answer key.** Two of the three questions the search still misses are answered by passages the key does not list. Accepting those would lift the score to 0.978, above the 0.97 goal. Details: [15-answer-key-question.txt](docs/showcase/evidence/15-answer-key-question.txt).
+2. **Decide on the answer key.** The search misses six of the 43 questions. Two of them still call Persona RAG by its old name, "twin", which is now the name of another project on the site, so the search looks there: "how does twin handle privacy of transcripts" and "how many chunks reach the model per turn in twin". Two more, "is he open to work" and "what are his publications", get their prepared answer on the live path, which this score skips. The last two are "which voice synthesis does AkashicTree use" and "does he know PyTorch". Renaming the two questions, or accepting other passages as right, changes the key, so it is left open. The earlier note on the key, for the text of 2026-11-20: [15-answer-key-question.txt](docs/showcase/evidence/15-answer-key-question.txt).
 3. **Decide about tools named only in job texts.** "Has he used Tableau" gets no answer, although the site's
    text about his hospital internship names Tableau. "Has he ever used Tableau" and "Tableau experience" do quote
    that job. Adding such tools to the skills list on the site would fix it, or the first form could follow the
    rule of the others (`_asked_otherwise` in `retrieve.py`).
    Before and after: [21-everyday-before-after.txt](docs/showcase/evidence/21-everyday-before-after.txt).
-4. **Update the site's entry about this tool, then refresh the copy of the site text** from the Portfolio repo, rebuild, and rerun the tests. The stored copy lacks one publication and describes this tool with an old score and test count.
+4. **Update the site's entry about this tool.** The copy of the site text was refreshed on 2026-12-30 from the Portfolio repo (commit `aaed957`, 528 passages). It still lacks one publication, and the site's entry about this tool gives the score of an older commit. After the next change to the site: export again, copy the file, rebuild, relabel the bank and rerun the tests.
 5. **Check what was not checked here:** the web page and service on a real port, the Docker build, the first download of the two search models, and the demo page in a browser and on a phone.
 
    ```bash

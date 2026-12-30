@@ -1,0 +1,41 @@
+$ uv run pytest -q --disable-warnings --tb=short -p no:cacheprovider --basetemp=<temp folder>   # sandbox: uv offline, packages of the existing environment
+..........................F.......F.........F...............F........... [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 93%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_eval_floor ________________________________
+tests/test_retrieval.py:59: in test_eval_floor
+    assert by["hybrid+rerank"]["recall@3"] >= 0.97
+E   assert 0.8604651162790697 >= 0.97
+_____________ test_reranker_sees_which_project_a_chunk_belongs_to ______________
+tests/test_retrieval.py:195: in test_reranker_sees_which_project_a_chunk_belongs_to
+    assert out["sources"][0]["id"] == "project/traderbot/evidence/6"
+E   AssertionError: assert 'project/traderbot/evidence/0' == 'project/traderbot/evidence/6'
+E     
+E     - project/traderbot/evidence/6
+E     ?                            ^
+E     + project/traderbot/evidence/0
+E     ?                            ^
+________________________ test_holdout_top_answer_floor _________________________
+tests/test_retrieval.py:226: in test_holdout_top_answer_floor
+    assert score(bank, "hybrid+rerank")["recall@1"] >= 14 / 16
+E   assert 0.8125 >= (14 / 16)
+_________________ test_transcript_privacy_question_is_answered _________________
+tests/test_retrieval.py:279: in test_transcript_privacy_question_is_answered
+    assert out["sources"], "no answer"
+E   AssertionError: no answer
+E   assert []
+=========================== short test summary info ============================
+FAILED tests/test_retrieval.py::test_eval_floor - assert 0.8604651162790697 >...
+FAILED tests/test_retrieval.py::test_reranker_sees_which_project_a_chunk_belongs_to
+FAILED tests/test_retrieval.py::test_holdout_top_answer_floor - assert 0.8125...
+FAILED tests/test_retrieval.py::test_transcript_privacy_question_is_answered
+4 failed, 380 passed, 2 warnings in 329.18s (0:05:29)
+exit code: 1
+
+$ uv run ruff check .
+All checks passed!
+exit code: 0

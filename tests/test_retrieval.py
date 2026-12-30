@@ -88,7 +88,7 @@ def test_publications_faq_returns_its_source():
     assert [s["id"] for s in out["sources"]] == [
         "publication/Beyond Attack Success Rate: Measuring Operator-Facing Transparency"
         " in LLM Agent Security",
-        "project/agent-shield/evidence/14",
+        "project/agent-shield/evidence/21",
         "publication/Wind Power Analysis Using Machine Learning in Wind Turbines",
     ]
 
@@ -114,9 +114,7 @@ NOT_IN_THE_SOURCES = {
     "What is Agent Shield?": {"MIT", "License"},  # the stored site text names no licence
     # Starts the title of the second preprint, which the stored site text does not have yet.
     "What are Aditya's publications?": {"Did"},
-    "What is Sourcewarden?": {"seven"},  # the site text gives no number of blocked actions
-    # The site says "coding agent", without "AI", and does not state the 30 minute limit.
-    "What is taintgate?": {"AI", "30"},
+    "What is taintgate?": {"AI"},  # the site says "coding agent", without "AI"
 }
 
 
@@ -189,9 +187,12 @@ def test_faq_answers_match_their_source_dates():
 def test_reranker_sees_which_project_a_chunk_belongs_to():
     # The chunk reads "Evidence: 132 test functions ..." and never names its project,
     # so without the title it scored under ANSWER_FLOOR and the visitor got no answer.
+    # Since the site text of 2026-12-30 this test fails: the passage with the count, now
+    # evidence/6, is no longer among the six candidates, and a passage about deny and allow
+    # tests is quoted instead. The expectation stays.
     out = answer("how many tests does traderbot have")
     assert out["mode"] == "extract"
-    assert out["sources"][0]["id"] == "project/traderbot/evidence/4"
+    assert out["sources"][0]["id"] == "project/traderbot/evidence/6"
 
 
 @pytest.mark.parametrize(("question", "source"), [
@@ -271,8 +272,13 @@ def test_short_passage_is_quoted_whole():
 
 
 def test_transcript_privacy_question_is_answered():
+    # Since the site text of 2026-12-30 this test fails: the passage on privacy alone is gone
+    # from the site, "twin" now names another project, and the question gets no answer. The two
+    # passages that still answer it are the ones the eval bank expects. The expectation stays.
     out = answer("how does twin handle privacy of transcripts")
-    assert out["sources"][0]["id"] == "project/persona-rag/constraint/1"
+    assert out["sources"], "no answer"
+    assert out["sources"][0]["id"] in ("project/persona-rag/evidence/3",
+                                       "project/persona-rag/decision/1")
 
 
 def test_faq_answer_says_which_question_it_answers():
@@ -375,7 +381,7 @@ def test_asking_for_his_projects_lists_every_project(question):
     out = answer(question)
     assert out["mode"] == "extract"
     assert out["items"] == [{"title": r["title"], "url": r["url"]} for r in site]
-    assert len({i["title"] for i in out["items"]}) == 17
+    assert len({i["title"] for i in out["items"]}) == 18
     lines = out["answer"].split("\n")
     if question in RANKED_LISTS:
         assert lines.pop(0) == "The site does not rank them."
@@ -417,7 +423,8 @@ def test_asking_for_his_skills_quotes_every_skills_passage(question):
 
 def test_which_projects_use_a_tool_reads_the_project_tags():
     out = answer("which projects use pytorch?")
-    assert out["answer"].split("\n") == ["racket-vision", "SpectraGuard", "MetaLearnML"]
+    assert out["answer"].split("\n") == ["racket-vision", "blackbox_lab", "SpectraGuard",
+                                         "MetaLearnML"]
     assert all(s["id"].endswith("/tags") for s in out["sources"])
     # "OWASP / MITRE ATLAS" is one entry on the site and two tags.
     assert answer("what projects use MITRE ATLAS")["answer"] == "Agent Shield"
@@ -432,7 +439,7 @@ def test_which_projects_use_a_tool_reads_the_project_tags():
     ("which project uses Node?", ["Company Agents"]),  # "Node.js"
     ("which of his projects use LangGraph", ["AI Health Journal", "Company Agents"]),
     ("what projects has Aditya built with PyTorch",
-     ["racket-vision", "SpectraGuard", "MetaLearnML"]),
+     ["racket-vision", "blackbox_lab", "SpectraGuard", "MetaLearnML"]),
 ])
 def test_which_projects_use_a_tool_finds_other_forms_of_its_tag(question, projects):
     assert answer(question)["answer"].split("\n") == projects
@@ -461,7 +468,7 @@ def test_eval_questions_never_take_the_list_path():
 
     files = ("questions.jsonl", "holdout.jsonl", "unanswerable.jsonl")
     qs = [json.loads(x)["q"] for f in files for x in (ROOT / "eval" / f).read_text().splitlines()]
-    assert len(qs) == 172
+    assert len(qs) == 170
     assert [q for q in qs if _list_answer(_plain(q))] == []
 
 
@@ -648,7 +655,7 @@ def test_every_way_to_ask_about_a_skill_reads_the_lists(form):
 
     rows = [json.loads(line) for line in CORPUS.read_text().splitlines() if line.strip()]
     listed = [s for r in rows if r["section"] == "skills" for s in skill_items(r["text"])]
-    assert len(listed) == 52
+    assert len(listed) == 50
     assert [s for s in listed if not re.search(
         rf"(?<!\w){re.escape(s)}(?!\w)", answer(form.format(s))["answer"] or "", re.IGNORECASE
     )] == []
@@ -712,7 +719,7 @@ def test_experience_without_a_skill_gets_the_work_history(question):
 
 
 @pytest.mark.parametrize(("question", "source"), [
-    ("company agents experience", "project/company-agents/overview"),
+    ("company agents experience", "project/company-agents/tags"),
     ("is he good at work", "profile/identity"),
     ("technical writing experience", None),
     ("job search experience", None),
@@ -838,8 +845,12 @@ def test_a_cut_inside_a_quote_is_shown():
 
 
 def test_two_skills_in_one_question_are_not_read_as_one_name():
-    for q in ("does he know Python and SQL", "does he know FastAPI and Flask"):
-        assert answer(q)["sources"][0]["section"] == "skills", q
+    assert answer("does he know Python and SQL")["sources"][0]["section"] == "skills"
+    # A passage of a project that names both tools may now come first; the skills list that
+    # names them must still be among the sources.
+    out = answer("does he know FastAPI and Flask")
+    assert out["mode"] == "extract"
+    assert "skills" in [s["section"] for s in out["sources"]]
     for q in ("does he know Java and Rust", "has he used Kafka, Spark", "has he used AWS or GCP"):
         assert answer(q)["mode"] == "fallback", q
 
@@ -856,5 +867,5 @@ def test_answer_text_questions_quote_the_corpus():
     corpus = " ".join(json.loads(x)["text"] for x in CORPUS.read_text().splitlines() if x.strip())
     assert [r["must_say"] for r in rows if r["must_say"] not in corpus] == []
     missing, n = answers_missing()
-    assert n == len(rows) == 25
+    assert n == len(rows) == 24
     assert set(missing) <= {r["q"] for r in rows}

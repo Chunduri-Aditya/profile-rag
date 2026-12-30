@@ -42,7 +42,7 @@ def test_cli_prints_one_line_per_listed_project(built_index):
     assert lines[0] == "The site does not rank them."
     site = "https://chunduri-aditya.github.io/Portfolio"
     assert f"traderbot  {site}/work/traderbot/" in lines
-    assert sum(site in line for line in lines) == 17
+    assert sum(site in line for line in lines) == 18
     assert "[project]" not in r.stdout
 
 

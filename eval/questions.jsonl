@@ -1,9 +1,8 @@
 {"q": "what is Agent Shield", "expect": ["project/agent-shield/overview"]}
-{"q": "what is transparency rate", "expect": ["project/agent-shield/evidence/1", "publication/Beyond Attack Success Rate"]}
-{"q": "which harness does Agent Shield run on", "expect": ["project/agent-shield/decision/0", "project/agent-shield/evidence/13", "project/agent-shield/overview"]}
-{"q": "how many attack modules does Agent Shield have", "expect": ["project/agent-shield/evidence/0", "project/agent-shield/metrics"]}
-{"q": "why was the tools anchor withdrawn", "expect": ["project/agent-shield/evidence/4", "project/agent-shield/failure/0", "project/agent-shield/decision/4"]}
-{"q": "what does spotlighting do to transparency rate", "expect": ["project/agent-shield/evidence/6"]}
+{"q": "what is transparency rate", "expect": ["project/agent-shield/evidence/2", "publication/Beyond Attack Success Rate"]}
+{"q": "which harness does Agent Shield run on", "expect": ["project/agent-shield/decision/0", "project/agent-shield/evidence/20", "project/agent-shield/overview"]}
+{"q": "how many attack modules does Agent Shield have", "expect": ["project/agent-shield/evidence/0", "project/agent-shield/evidence/1"]}
+{"q": "why was the tools anchor withdrawn", "expect": ["project/agent-shield/evidence/5", "project/agent-shield/failure/0", "project/agent-shield/decision/4"]}
 {"q": "where did Aditya study", "expect": ["education/"]}
 {"q": "what degree does he have", "expect": ["education/"]}
 {"q": "when did he graduate from USC", "expect": ["education/University of Southern California"]}
@@ -20,10 +19,9 @@
 {"q": "accounting reconciliation workflows", "expect": ["experience/RB Associates/"]}
 {"q": "what did he do at SSN College of Engineering", "expect": ["experience/SSN College of Engineering/"]}
 {"q": "what is the personal digital twin", "expect": ["project/twin/overview"]}
-{"q": "how does twin handle privacy of transcripts", "expect": ["project/persona-rag/constraint/1", "project/persona-rag/evidence/3", "project/persona-rag/decision/1"]}
+{"q": "how does twin handle privacy of transcripts", "expect": ["project/persona-rag/evidence/3", "project/persona-rag/decision/1"]}
 {"q": "how many chunks reach the model per turn in twin", "expect": ["project/persona-rag/constraint/0", "project/persona-rag/metrics"]}
 {"q": "what is AI RemixMate", "expect": ["project/ai-remixmate/overview"]}
-{"q": "how many tests does AI RemixMate have", "expect": ["project/ai-remixmate/evidence/1", "project/ai-remixmate/metrics"]}
 {"q": "what is the AI Health Journal", "expect": ["project/ai-health-journal/overview"]}
 {"q": "what is the crisis safety floor sensitivity", "expect": ["project/ai-health-journal/evidence/4", "project/ai-health-journal/metrics"]}
 {"q": "what is MetaLearnML", "expect": ["project/metalearnml/overview"]}

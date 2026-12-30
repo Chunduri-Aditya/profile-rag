@@ -1,0 +1,15 @@
+$ uv run python -m profile_rag.eval   # sandbox: uv offline, packages of the existing environment
+mode               n    r@1    r@3    mrr
+bm25              43  0.488  0.698  0.597
+dense             43  0.674  0.814  0.748
+hybrid            43  0.605  0.814  0.712
+hybrid+rerank     43  0.698  0.860  0.771
+faq hit rate on bank: 0.419
+unanswerable questions given an answer: 3 of 111 ['what is the best laptop to buy', 'does he have a twin brother', 'has he taught at a university']
+listed skills named by 'does he know X': 50 of 50, missed: []
+unlisted skills given an answer: 0 of 22 []
+answers that say the expected words: 20 of 24 (written by an agent after the code, not an independent score), missed: ['how much time does MetaLearnML save', 'what F1 score does racket-vision reach', 'which databases can ChatDB query', 'does the Attention Drift Detector save video']
+
+# held-out questions (eval/holdout.jsonl)
+$ score(holdout, "hybrid+rerank")
+{'mode': 'hybrid+rerank', 'n': 16, 'recall@1': 0.8125, 'recall@3': 0.9375, 'mrr': 0.8645833333333333}
